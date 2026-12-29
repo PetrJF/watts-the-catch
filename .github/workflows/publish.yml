@@ -1,0 +1,50 @@
+name: Publish pilot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node scripts/build.mjs
+      - run: node --test tests/site.test.mjs
+      - run: npm install --no-save --package-lock=false @playwright/test@1.66.1
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Read configured Pages site
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Require the purchased domain
+        env:
+          PAGE_ORIGIN: ${{ steps.pages.outputs.origin }}
+        run: |
+          test "$PAGE_ORIGIN" = "https://wattsthecatch.co.uk" || {
+            echo "Configure wattsthecatch.co.uk in repository Settings > Pages before publishing."
+            exit 1
+          }
+      - name: Publish the tested site
+        id: deployment
+        uses: actions/deploy-pages@v4

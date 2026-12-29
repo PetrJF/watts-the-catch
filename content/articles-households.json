@@ -35,15 +35,39 @@
         ]
       }
     ],
-    "nextSteps": ["Find your tariff name, end date and actual annual kWh use.", "Read your supplier’s January rate notice; use its regional rates for your comparison.", "Treat forecasts after March separately from the confirmed January–March cap."],
-    "sources": [
-      {"title": "Ofgem: January to March 2027 cap announcement", "url": "https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027"},
-      {"title": "Ofgem: unit rates and standing charges", "url": "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges"},
-      {"title": "Ofgem: the price cap explained", "url": "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-and-standing-charges-explained"},
-      {"title": "Citizens Advice: choosing an energy tariff", "url": "https://www.citizensadvice.org.uk/consumer/energy/energy-supply/get-a-better-energy-deal/choosing-energy-tariff/"}
+    "nextSteps": [
+      "Find your tariff name, end date and actual annual kWh use.",
+      "Read your supplier’s January rate notice; use its regional rates for your comparison.",
+      "Treat forecasts after March separately from the confirmed January–March cap."
     ],
-    "related": ["fixed-tariff-changing-bill", "energy-payment-england-eligibility"],
-    "destination": {"site": "PowerGuardian", "label": "Compare the cap with a fixed deal", "url": "https://powerguardian.co.uk/should-i-fix-my-energy-tariff-now-uk", "reason": "Use your own consumption to explore tariff costs and the assumptions behind a comparison."}
+    "sources": [
+      {
+        "title": "Ofgem: January to March 2027 cap announcement",
+        "url": "https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027"
+      },
+      {
+        "title": "Ofgem: unit rates and standing charges",
+        "url": "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges"
+      },
+      {
+        "title": "Ofgem: the price cap explained",
+        "url": "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-and-standing-charges-explained"
+      },
+      {
+        "title": "Citizens Advice: choosing an energy tariff",
+        "url": "https://www.citizensadvice.org.uk/consumer/energy/energy-supply/get-a-better-energy-deal/choosing-energy-tariff/"
+      }
+    ],
+    "related": [
+      "fixed-tariff-changing-bill",
+      "energy-payment-england-eligibility"
+    ],
+    "destination": {
+      "site": "PowerGuardian",
+      "label": "Compare the cap with a fixed deal",
+      "url": "https://powerguardian.co.uk/should-i-fix-my-energy-tariff-now-uk",
+      "reason": "Use your own consumption to explore tariff costs and the assumptions behind a comparison."
+    }
   },
   {
     "slug": "gas-standing-charges-removal",
@@ -81,15 +105,39 @@
         ]
       }
     ],
-    "nextSteps": ["Continue using the charges shown on your current tariff when budgeting.", "Find annual gas consumption in kWh on a recent statement.", "Wait for a confirmed implementation date, new rates and protection rules before calculating a personal saving."],
-    "sources": [
-      {"title": "UK Parliament: ministerial answer on standing-charge reform, 14 December 2026", "url": "https://questions-statements.parliament.uk/written-questions/detail/2026-12-09/51550/"},
-      {"title": "DESNZ: what the Autumn Budget 2026 means for energy bills", "url": "https://www.gov.uk/government/news/what-the-autumn-budget-2026-means-for-your-energy-bills"},
-      {"title": "Ofgem: lower standing-charge tariffs, next steps", "url": "https://www.ofgem.gov.uk/policy/lower-standing-charge-tariffs-next-steps"},
-      {"title": "Ofgem: January to March 2027 cap announcement", "url": "https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027"}
+    "nextSteps": [
+      "Continue using the charges shown on your current tariff when budgeting.",
+      "Find annual gas consumption in kWh on a recent statement.",
+      "Wait for a confirmed implementation date, new rates and protection rules before calculating a personal saving."
     ],
-    "related": ["lower-standing-charge-higher-bill", "january-price-cap-fixed-tariffs"],
-    "destination": {"site": "PowerGuardian", "label": "See what your standing charges add up to", "url": "https://powerguardian.co.uk/tools/standing-charge-calculator", "reason": "Convert your actual daily charge into an annual amount before comparing a different tariff."}
+    "sources": [
+      {
+        "title": "UK Parliament: ministerial answer on standing-charge reform, 14 December 2026",
+        "url": "https://questions-statements.parliament.uk/written-questions/detail/2026-12-09/51550/"
+      },
+      {
+        "title": "DESNZ: what the Autumn Budget 2026 means for energy bills",
+        "url": "https://www.gov.uk/government/news/what-the-autumn-budget-2026-means-for-your-energy-bills"
+      },
+      {
+        "title": "Ofgem: lower standing-charge tariffs, next steps",
+        "url": "https://www.ofgem.gov.uk/policy/lower-standing-charge-tariffs-next-steps"
+      },
+      {
+        "title": "Ofgem: January to March 2027 cap announcement",
+        "url": "https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027"
+      }
+    ],
+    "related": [
+      "lower-standing-charge-higher-bill",
+      "january-price-cap-fixed-tariffs"
+    ],
+    "destination": {
+      "site": "PowerGuardian",
+      "label": "See what your standing charges add up to",
+      "url": "https://powerguardian.co.uk/tools/standing-charge-calculator",
+      "reason": "Convert your actual daily charge into an annual amount before comparing a different tariff."
+    }
   },
   {
     "slug": "fixed-tariff-changing-bill",
@@ -128,14 +176,35 @@
         ]
       }
     ],
-    "nextSteps": ["Compare your contracted rates with the rates on the bill.", "Check readings, annual kWh estimate, account balance and tariff expiry.", "Ask your supplier for its Direct Debit calculation and challenge incorrect inputs."],
-    "sources": [
-      {"title": "Ofgem: how your electricity or gas bill is calculated", "url": "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/how-your-electricity-or-gas-bill-calculated"},
-      {"title": "UK Parliament: Direct Debit calculations and credit balances, 19 November 2026", "url": "https://questions-statements.parliament.uk/written-questions/detail/1959611"},
-      {"title": "Citizens Advice: choosing your energy tariff", "url": "https://www.citizensadvice.org.uk/consumer/energy/energy-supply/get-a-better-energy-deal/choosing-energy-tariff/"}
+    "nextSteps": [
+      "Compare your contracted rates with the rates on the bill.",
+      "Check readings, annual kWh estimate, account balance and tariff expiry.",
+      "Ask your supplier for its Direct Debit calculation and challenge incorrect inputs."
     ],
-    "related": ["january-price-cap-fixed-tariffs", "lower-standing-charge-higher-bill"],
-    "destination": {"site": "PowerGuardian", "label": "Check the numbers behind your Direct Debit", "url": "https://powerguardian.co.uk/tools/energy-direct-debit-calculator", "reason": "Explore an estimate using your annual energy costs, account balance and payment timing."}
+    "sources": [
+      {
+        "title": "Ofgem: how your electricity or gas bill is calculated",
+        "url": "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/how-your-electricity-or-gas-bill-calculated"
+      },
+      {
+        "title": "UK Parliament: Direct Debit calculations and credit balances, 19 November 2026",
+        "url": "https://questions-statements.parliament.uk/written-questions/detail/1959611"
+      },
+      {
+        "title": "Citizens Advice: choosing your energy tariff",
+        "url": "https://www.citizensadvice.org.uk/consumer/energy/energy-supply/get-a-better-energy-deal/choosing-energy-tariff/"
+      }
+    ],
+    "related": [
+      "january-price-cap-fixed-tariffs",
+      "lower-standing-charge-higher-bill"
+    ],
+    "destination": {
+      "site": "PowerGuardian",
+      "label": "Check the numbers behind your Direct Debit",
+      "url": "https://powerguardian.co.uk/tools/energy-direct-debit-calculator",
+      "reason": "Explore an estimate using your annual energy costs, account balance and payment timing."
+    }
   },
   {
     "slug": "free-electricity-octopus-catch",
@@ -179,14 +248,35 @@
         ]
       }
     ],
-    "nextSteps": ["Open your Octopus account or app directly and identify the exact offer.", "Check eligibility, opt-in confirmation, reward basis and session times.", "Keep your ordinary tariff costs in the comparison; events and rewards are not guaranteed."],
-    "sources": [
-      {"title": "Octopus Energy: Saving Sessions and the 2026 changes", "url": "https://octopus.energy/saving-sessions/"},
-      {"title": "Octopus Energy: local Postcode Power Ups", "url": "https://octopus.energy/power-ups/"},
-      {"title": "Octopus Energy: Weekend Happy Hours winter extension", "url": "https://octopus.energy/more-free-energy-octopus-extends-happy-hours-through-winter-following-massive-customer-demand/"}
+    "nextSteps": [
+      "Open your Octopus account or app directly and identify the exact offer.",
+      "Check eligibility, opt-in confirmation, reward basis and session times.",
+      "Keep your ordinary tariff costs in the comparison; events and rewards are not guaranteed."
     ],
-    "related": ["lower-standing-charge-higher-bill", "fixed-tariff-changing-bill"],
-    "destination": {"site": "PowerGuardian", "label": "Estimate your ordinary energy costs", "url": "https://powerguardian.co.uk/energy-bill-calculator", "reason": "Put occasional rewards in context by checking the wider cost of your household’s energy use."}
+    "sources": [
+      {
+        "title": "Octopus Energy: Saving Sessions and the 2026 changes",
+        "url": "https://octopus.energy/saving-sessions/"
+      },
+      {
+        "title": "Octopus Energy: local Postcode Power Ups",
+        "url": "https://octopus.energy/power-ups/"
+      },
+      {
+        "title": "Octopus Energy: Weekend Happy Hours winter extension",
+        "url": "https://octopus.energy/more-free-energy-octopus-extends-happy-hours-through-winter-following-massive-customer-demand/"
+      }
+    ],
+    "related": [
+      "lower-standing-charge-higher-bill",
+      "fixed-tariff-changing-bill"
+    ],
+    "destination": {
+      "site": "PowerGuardian",
+      "label": "Explore the everyday tariff behind the offer",
+      "url": "https://powerguardian.co.uk/tariffs",
+      "reason": "Compare how smart tariff types work before treating a promotional session as a reason to switch."
+    }
   },
   {
     "slug": "energy-payment-england-eligibility",
@@ -230,15 +320,39 @@
         ]
       }
     ],
-    "nextSteps": ["Check your main home’s council tax band and who is liable on 4 January 2027.", "Read your council’s payment instructions, especially if you do not pay council tax by Direct Debit.", "If excluded and struggling, ask about the council’s discretionary support rather than assuming there is no help."],
-    "sources": [
-      {"title": "GOV.UK: Household Energy Payment 2027, household factsheet", "url": "https://www.gov.uk/government/publications/household-energy-payment-2027-factsheet-for-households/household-energy-payment-2027-factsheet-for-households"},
-      {"title": "GOV.UK: £100 Household Energy Payment factsheet", "url": "https://www.gov.uk/government/news/100-household-energy-payment-factsheet"},
-      {"title": "GOV.UK: guidance for billing authorities", "url": "https://www.gov.uk/government/publications/household-energy-payment-2027-guidance-for-billing-authorities"},
-      {"title": "DESNZ: Budget energy support and checking council contact", "url": "https://www.gov.uk/government/news/what-the-autumn-budget-2026-means-for-your-energy-bills"}
+    "nextSteps": [
+      "Check your main home’s council tax band and who is liable on 4 January 2027.",
+      "Read your council’s payment instructions, especially if you do not pay council tax by Direct Debit.",
+      "If excluded and struggling, ask about the council’s discretionary support rather than assuming there is no help."
     ],
-    "related": ["january-price-cap-fixed-tariffs", "fixed-tariff-changing-bill"],
-    "destination": {"site": "PowerGuardian", "label": "Explore further help with energy bills", "url": "https://powerguardian.co.uk/support", "reason": "Find broader support signposts if the payment does not resolve an affordability problem."}
+    "sources": [
+      {
+        "title": "GOV.UK: Household Energy Payment 2027, household factsheet",
+        "url": "https://www.gov.uk/government/publications/household-energy-payment-2027-factsheet-for-households/household-energy-payment-2027-factsheet-for-households"
+      },
+      {
+        "title": "GOV.UK: £100 Household Energy Payment factsheet",
+        "url": "https://www.gov.uk/government/news/100-household-energy-payment-factsheet"
+      },
+      {
+        "title": "GOV.UK: guidance for billing authorities",
+        "url": "https://www.gov.uk/government/publications/household-energy-payment-2027-guidance-for-billing-authorities"
+      },
+      {
+        "title": "DESNZ: Budget energy support and checking council contact",
+        "url": "https://www.gov.uk/government/news/what-the-autumn-budget-2026-means-for-your-energy-bills"
+      }
+    ],
+    "related": [
+      "january-price-cap-fixed-tariffs",
+      "fixed-tariff-changing-bill"
+    ],
+    "destination": {
+      "site": "PowerGuardian",
+      "label": "Explore further help with energy bills",
+      "url": "https://powerguardian.co.uk/support",
+      "reason": "Find broader support signposts if the payment does not resolve an affordability problem."
+    }
   },
   {
     "slug": "lower-standing-charge-higher-bill",
@@ -278,13 +392,34 @@
         ]
       }
     ],
-    "nextSteps": ["Get both tariffs’ unit rates and standing charges on the same VAT basis.", "Calculate costs using your annual kWh, then try a realistic higher and lower usage figure.", "Check eligibility, exit fees, tariff duration and any time-of-use conditions."],
-    "sources": [
-      {"title": "Ofgem: lower standing-charge tariffs, next steps", "url": "https://www.ofgem.gov.uk/policy/lower-standing-charge-tariffs-next-steps"},
-      {"title": "Ofgem: how your electricity or gas bill is calculated", "url": "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/how-your-electricity-or-gas-bill-calculated"},
-      {"title": "Citizens Advice: low and no standing-charge tariffs", "url": "https://www.citizensadvice.org.uk/consumer/energy/energy-supply/get-a-better-energy-deal/choosing-energy-tariff/"}
+    "nextSteps": [
+      "Get both tariffs’ unit rates and standing charges on the same VAT basis.",
+      "Calculate costs using your annual kWh, then try a realistic higher and lower usage figure.",
+      "Check eligibility, exit fees, tariff duration and any time-of-use conditions."
     ],
-    "related": ["gas-standing-charges-removal", "fixed-tariff-changing-bill"],
-    "destination": {"site": "PowerGuardian", "label": "Calculate the full bill at your usage", "url": "https://powerguardian.co.uk/energy-bill-calculator", "reason": "Use actual unit rates, standing charges and kWh to put the complete tariff cost together."}
+    "sources": [
+      {
+        "title": "Ofgem: lower standing-charge tariffs, next steps",
+        "url": "https://www.ofgem.gov.uk/policy/lower-standing-charge-tariffs-next-steps"
+      },
+      {
+        "title": "Ofgem: how your electricity or gas bill is calculated",
+        "url": "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/how-your-electricity-or-gas-bill-calculated"
+      },
+      {
+        "title": "Citizens Advice: low and no standing-charge tariffs",
+        "url": "https://www.citizensadvice.org.uk/consumer/energy/energy-supply/get-a-better-energy-deal/choosing-energy-tariff/"
+      }
+    ],
+    "related": [
+      "gas-standing-charges-removal",
+      "fixed-tariff-changing-bill"
+    ],
+    "destination": {
+      "site": "PowerGuardian",
+      "label": "See the annual cost of a daily standing charge",
+      "url": "https://powerguardian.co.uk/tools/standing-charge-calculator",
+      "reason": "Check the fixed-charge part of your comparison, then include the unit-rate cost using your own kWh."
+    }
   }
 ]

@@ -32,14 +32,20 @@ EVGuardian could not be verified through the available web reader. EV stories us
 
 ## Hosting state
 
-Prepared for the registered ChatGPT Site `appgprj_6b343dc88a888191b289f7f56f83b716`, expected origin `https://watts-the-catch.peterjohnflynn-uk.chatgpt.site`. This expected address is not proof of publication. The source repository endpoint was unreachable from the restricted local shell, and local preview server binding was denied. The existing Site remains unpublished until the supported Git source-and-deploy workflow completes.
+The owner purchased `wattsthecatch.co.uk` at GoDaddy and approved making this pilot repository public and launching it. Canonical URLs, sitemap and feed now target `https://wattsthecatch.co.uk`; hosting disclosures describe GitHub Pages. This is configuration, not proof of publication.
 
-The private GitHub repository preserves the source and checks. GitHub Pages currently requires a plan upgrade or making this new repository public; neither has been done. Changing host requires updating the origin/canonical URLs and privacy hosting description, then rebuilding and testing. Do not publish a package with stale host URLs.
+The earlier source revision passed 10 content/interaction checks and 12 Chromium checks across desktop, 390px and 320px screens: https://github.com/PetrJF/watts-the-catch/actions/runs/52635880865. Screenshot downloads were interrupted and visual review remains outstanding. The updated domain configuration triggers the same verification workflow.
+
+The repository remains private because the computer/browser environment disconnected before the authorised visibility change. The connected GitHub tools can save and test files but cannot edit repository visibility, Pages settings or GoDaddy DNS. No extra permission is needed for the already-approved launch; administration access must return. No changes were made to any other repository or domain.
+
+A manual `Publish pilot` workflow is ready. It rebuilds and tests before deploying, and refuses deployment unless Pages is configured with the expected custom domain. See [LAUNCH.md](LAUNCH.md) for the remaining settings. This build uses root URLs for the custom domain, not a github.io project subdirectory.
+
+The earlier ChatGPT Site registration remains unpublished. Do not send users to its expected address.
 
 ## Launch checks
 
-- Finish the supported source sync and deployment, or approve/configure another host.
-- Review the browser workflow results and desktop/mobile screenshots.
-- Verify live article paths, 404 status, canonical URLs, security headers and outgoing destinations.
-- Make the chosen site publicly accessible only when authorised; submit its sitemap and configure consent-appropriate aggregate measurement if desired.
-- Recheck time-sensitive stories on their review dates. No unattended publishing schedule is configured.
+- Configure the authorised visibility, Pages source and custom domain, then DNS.
+- Run Publish pilot; inspect its result and desktop/mobile screenshots.
+- Verify the live homepage, all 12 articles, search, navigation, canonical URLs, 404 response, HTTPS and outbound destinations.
+- GitHub Pages does not apply the supplied `_headers` file; inspect actual live headers rather than assuming those optional host rules are active.
+- Recheck time-sensitive stories on their review dates. No unattended editorial publishing schedule is configured.

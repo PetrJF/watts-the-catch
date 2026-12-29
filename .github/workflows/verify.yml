@@ -33,3 +33,9 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 14
+      - name: Save the tested static site
+        uses: actions/upload-artifact@v5
+        with:
+          name: wattsthecatch-ready-to-host
+          path: dist/
+          retention-days: 14
