@@ -1,0 +1,290 @@
+[
+  {
+    "slug": "january-price-cap-fixed-tariffs",
+    "title": "January’s energy cap jumps 26%. Will your bill?",
+    "dek": "The £2,166 headline is an annualised illustration. Your tariff, usage and location determine what you actually pay.",
+    "category": "Bills",
+    "status": "Confirmed",
+    "statusDetail": "Ofgem has confirmed the cap for 1 January to 31 March 2027. It has not set a maximum annual household bill.",
+    "checkedAt": "2026-12-29",
+    "reviewBy": "2027-01-05",
+    "appliesTo": "Domestic default tariffs in England, Scotland and Wales. Northern Ireland has a different market. Existing fixed tariffs are not automatically repriced by this cap change.",
+    "catch": "A 26% rise in the headline cap does not mean every household’s payment rises 26%, and £2,166 is not a limit on your bill.",
+    "verdict": "Check the new rates in your supplier’s notice against your own kWh use. If you are already fixed, check the contract end date before reacting to the headline.",
+    "readMinutes": 2,
+    "sections": [
+      {
+        "heading": "What actually changes on 1 January?",
+        "paragraphs": [
+          "Ofgem’s headline figure rises from £1,723 to £2,166 for the January–March 2027 period. That is a rounded 26% increase, using a typical household’s annual consumption. The rates are set for three months; the figure is not a prediction that those rates will last a year, nor the amount due for the quarter.",
+          "For Direct Debit customers, the published Great Britain averages are 32.69p per kWh for electricity and 10.96p per kWh for gas. Average daily standing charges are 54.77p and 29.65p respectively. The gas figures include 5% VAT; electricity has no VAT during this period. Your region, meter and payment method affect the applicable figures."
+        ]
+      },
+      {
+        "heading": "A fixed tariff changes the answer",
+        "paragraphs": [
+          "The quarterly cap change does not automatically replace the agreed rates on an existing fixed tariff. Check your tariff name and end date. A fix expiring during the winter is a different situation from one running until next autumn: find out what tariff you would move to when it ends.",
+          "If you are considering a new fix, compare the quoted unit rates, daily charges, length and exit fees. Being below January’s cap does not prove a deal will be cheapest over its entire term. Later cap periods can move in either direction. A forecast is an estimate, even when it appears beside a confirmed figure."
+        ]
+      },
+      {
+        "heading": "Work from your bill, not the average home",
+        "paragraphs": [
+          "For each fuel, multiply the kWh you expect to use by its unit rate, then add the daily standing charge for the same number of days. Divide pence by 100 to obtain pounds. Repeat for the other fuel. This calculation makes the effect of your own consumption visible instead of assuming you match the national illustration.",
+          "Do not divide £2,166 by four and treat that as your winter bill. Heating demand is seasonal. Equally, a monthly Direct Debit is a payment towards your account, not a measurement of that month’s energy. If your supplier changes it, ask for the usage, balance and rates behind the calculation. An accurate meter reading helps distinguish a price change from an estimate catching up."
+        ]
+      }
+    ],
+    "nextSteps": ["Find your tariff name, end date and actual annual kWh use.", "Read your supplier’s January rate notice; use its regional rates for your comparison.", "Treat forecasts after March separately from the confirmed January–March cap."],
+    "sources": [
+      {"title": "Ofgem: January to March 2027 cap announcement", "url": "https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027"},
+      {"title": "Ofgem: unit rates and standing charges", "url": "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges"},
+      {"title": "Ofgem: the price cap explained", "url": "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-and-standing-charges-explained"},
+      {"title": "Citizens Advice: choosing an energy tariff", "url": "https://www.citizensadvice.org.uk/consumer/energy/energy-supply/get-a-better-energy-deal/choosing-energy-tariff/"}
+    ],
+    "related": ["fixed-tariff-changing-bill", "energy-payment-england-eligibility"],
+    "destination": {"site": "PowerGuardian", "label": "Compare the cap with a fixed deal", "url": "https://powerguardian.co.uk/should-i-fix-my-energy-tariff-now-uk", "reason": "Use your own consumption to explore tariff costs and the assumptions behind a comparison."}
+  },
+  {
+    "slug": "gas-standing-charges-removal",
+    "title": "Gas standing charges are set to go. The costs are not.",
+    "dek": "The Government plans to remove the daily charge, but implementation is still ahead and costs would move into the unit rate.",
+    "category": "Bills",
+    "status": "Planned",
+    "statusDetail": "A ministerial answer on 14 December 2026 gives an aim of delivery by the end of 2027, or as soon as possible afterwards. No January abolition is confirmed.",
+    "checkedAt": "2026-12-29",
+    "reviewBy": "2027-01-05",
+    "appliesTo": "Planned reform of domestic gas bills regulated by Ofgem in Great Britain. This is not an announcement that electricity standing charges or Northern Ireland charges have been abolished.",
+    "catch": "Removing a line from the bill is not the same as removing the costs it pays for. Higher gas use could absorb or outweigh the standing-charge saving.",
+    "verdict": "Keep budgeting for your current charges. Judge the eventual reform using the final unit rate and your annual gas use, not the word ‘abolished’.",
+    "readMinutes": 2,
+    "sections": [
+      {
+        "heading": "The announcement is ahead of the change",
+        "paragraphs": [
+          "The Government has asked Ofgem to remove household gas standing charges. Its October Budget explanation discussed a change as early as 2027. A more recent parliamentary answer, dated 14 December, says the aim is delivery by the end of 2027 or as soon as possible afterwards. That is a policy timetable, not an instruction to stop paying the charge now.",
+          "January’s confirmed price-cap figures still include a gas standing charge. Your supplier should continue to bill according to your applicable tariff until a change takes effect. Do not deduct the daily charge yourself or assume an announcement cancels money already owed. Electricity standing-charge reform is separate; the same parliamentary answer promises further detail next year."
+        ]
+      },
+      {
+        "heading": "Where would the money go?",
+        "paragraphs": [
+          "The Budget explanation says the essential costs currently recovered through gas standing charges would move to the unit rate. The size of your saving would therefore depend on gas consumption. A household using little gas has fewer units over which to pay the replacement charge; a high-use home could pay more through those units.",
+          "Here is an illustration, not a forecast of the reform. Removing a 30p daily charge saves £109.50 over 365 days. Adding 1p to each kWh would cost £60 at 6,000kWh of annual use, leaving a £49.50 saving. At 15,000kWh it would cost £150, exceeding the removed charge by £40.50. The break-even point in this invented example is 10,950kWh. Actual proposals could use different amounts or protections."
+        ]
+      },
+      {
+        "heading": "What is still unresolved?",
+        "paragraphs": [
+          "The Government says targeted protection for some vulnerable high-use households will be set out. That is not enough information to calculate an individual household’s final outcome today. A high gas bill does not necessarily mean avoidable waste: health needs, poor insulation and the property itself can affect demand.",
+          "There is also a separate market for lower standing-charge tariffs. Ofgem’s pilot and individual supplier offers should not be confused with nationwide abolition. Availability, rates and eligibility vary. For now, compare an actual offer using its complete price, and keep a record of your annual gas use. Those two figures will be more useful than the announcement’s headline when final rules arrive."
+        ]
+      }
+    ],
+    "nextSteps": ["Continue using the charges shown on your current tariff when budgeting.", "Find annual gas consumption in kWh on a recent statement.", "Wait for a confirmed implementation date, new rates and protection rules before calculating a personal saving."],
+    "sources": [
+      {"title": "UK Parliament: ministerial answer on standing-charge reform, 14 December 2026", "url": "https://questions-statements.parliament.uk/written-questions/detail/2026-12-09/51550/"},
+      {"title": "DESNZ: what the Autumn Budget 2026 means for energy bills", "url": "https://www.gov.uk/government/news/what-the-autumn-budget-2026-means-for-your-energy-bills"},
+      {"title": "Ofgem: lower standing-charge tariffs, next steps", "url": "https://www.ofgem.gov.uk/policy/lower-standing-charge-tariffs-next-steps"},
+      {"title": "Ofgem: January to March 2027 cap announcement", "url": "https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027"}
+    ],
+    "related": ["lower-standing-charge-higher-bill", "january-price-cap-fixed-tariffs"],
+    "destination": {"site": "PowerGuardian", "label": "See what your standing charges add up to", "url": "https://powerguardian.co.uk/tools/standing-charge-calculator", "reason": "Convert your actual daily charge into an annual amount before comparing a different tariff."}
+  },
+  {
+    "slug": "fixed-tariff-changing-bill",
+    "title": "On a fixed energy tariff? Your payment can still rise.",
+    "dek": "Fixed rates, energy charges and a monthly Direct Debit are three different things. Mixing them up makes a bill increase look mysterious.",
+    "category": "Tariffs",
+    "status": "Explained",
+    "statusDetail": "An explanation of how an ordinary fixed-rate tariff and a regular Direct Debit work. Check the terms of your own contract.",
+    "checkedAt": "2026-12-29",
+    "reviewBy": "2027-01-05",
+    "appliesTo": "Households in Great Britain on fixed-rate energy tariffs, particularly those paying the same Direct Debit each month.",
+    "catch": "A fixed rate does not buy unlimited energy, and the payment collected from your bank is not itself the tariff.",
+    "verdict": "Check whether the unit price changed or the supplier changed its estimate of what you will use and owe. Those need different answers.",
+    "readMinutes": 2,
+    "sections": [
+      {
+        "heading": "What does the fixed part cover?",
+        "paragraphs": [
+          "An ordinary fixed tariff sets the agreed energy rates for its term. It does not fix the number of units you consume. Your bill still reflects the kWh used and the applicable standing charge. Read the contract for its rates, expiry and any permitted adjustments rather than assuming the word fixed describes every possible payment.",
+          "An illustrative electricity rate of 28p per kWh means 200kWh costs £56 and 300kWh costs £84, before standing charges. The rate has not moved, yet the usage charge is £28 higher. More people at home, a colder period or an extra appliance can change consumption without the tariff being broken."
+        ]
+      },
+      {
+        "heading": "Why the Direct Debit can change",
+        "paragraphs": [
+          "A regular Direct Debit spreads payments towards the account. It can build credit in lower-use months and draw it down in winter. If the supplier revises its annual consumption estimate, discovers an underpayment or uses new meter readings, it may propose a different monthly amount even while the contracted rates stay the same.",
+          "For a simple illustration, an expected £1,500 annual cost divided by 12 is £125 a month. If revised consumption would cost £1,800 at the same rates, the equivalent is £150 before considering any existing credit or debt. This is arithmetic, not a recommended payment: suppliers may account for balances and the time remaining in their review period differently."
+        ]
+      },
+      {
+        "heading": "Ask for the calculation",
+        "paragraphs": [
+          "Compare two statements: unit rates, standing charges, dates, kWh and whether readings are actual or estimated. Also check that the fixed term has not ended. A rate change after expiry is different from a consumption correction during the contract.",
+          "The Government’s November 2026 explanation of supplier obligations says Direct Debits must use the best and most current information available. Suppliers must explain their calculation, and you can challenge an amount that does not reflect your use. Ask for the annual kWh estimate, account balance and recovery period behind it.",
+          "Do not assume a lower monthly quote means a cheaper tariff: it might simply collect less initially. Likewise, ask the supplier to explain unexpectedly large credit before deciding what to reclaim; some may be intended for winter use. If an amount is unaffordable, discuss payment support promptly rather than treating the fixed contract as a guarantee that the payment cannot change."
+        ]
+      }
+    ],
+    "nextSteps": ["Compare your contracted rates with the rates on the bill.", "Check readings, annual kWh estimate, account balance and tariff expiry.", "Ask your supplier for its Direct Debit calculation and challenge incorrect inputs."],
+    "sources": [
+      {"title": "Ofgem: how your electricity or gas bill is calculated", "url": "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/how-your-electricity-or-gas-bill-calculated"},
+      {"title": "UK Parliament: Direct Debit calculations and credit balances, 19 November 2026", "url": "https://questions-statements.parliament.uk/written-questions/detail/1959611"},
+      {"title": "Citizens Advice: choosing your energy tariff", "url": "https://www.citizensadvice.org.uk/consumer/energy/energy-supply/get-a-better-energy-deal/choosing-energy-tariff/"}
+    ],
+    "related": ["january-price-cap-fixed-tariffs", "lower-standing-charge-higher-bill"],
+    "destination": {"site": "PowerGuardian", "label": "Check the numbers behind your Direct Debit", "url": "https://powerguardian.co.uk/tools/energy-direct-debit-calculator", "reason": "Explore an estimate using your annual energy costs, account balance and payment timing."}
+  },
+  {
+    "slug": "free-electricity-octopus-catch",
+    "title": "Free electricity? First check which Octopus offer you mean.",
+    "dek": "National Power Up rewards, local Postcode Power Ups and Weekend Happy Hours have different rules. The names are easy to mix up.",
+    "category": "Tariffs",
+    "status": "Confirmed",
+    "statusDetail": "Supplier scheme descriptions checked on 29 December 2026. A live invitation and its terms determine your eligibility for a particular session.",
+    "checkedAt": "2026-12-29",
+    "reviewBy": "2027-01-05",
+    "appliesTo": "Eligible Octopus electricity customers with suitable smart-meter readings. Some offers are restricted by location, membership, payment method or session invitation.",
+    "catch": "An invitation to earn Octopoints is not automatically an offer to reimburse all electricity used. Being an Octopus customer alone is not enough.",
+    "verdict": "Read the named scheme, reward basis, opt-in deadline and exact time window before moving electricity use. Your supplier invitation matters more than a general headline.",
+    "readMinutes": 2,
+    "sections": [
+      {
+        "heading": "Power Up can mean points",
+        "paragraphs": [
+          "Octopus’s current Saving Sessions explanation says its national Power Up sessions have replaced the previous Free Electricity sessions. These reward extra electricity use compared with a normal-use baseline in Octopoints. That is a different proposition from declaring every kWh free. Power Down sessions instead reward reducing usage.",
+          "Saving Sessions require Octoplus membership, a working electricity smart meter providing regular half-hourly readings, and the relevant payment arrangements. Customers need to opt in to individual sessions. Some sessions are regional. A friend receiving an invitation does not establish that your home can participate at the same time."
+        ]
+      },
+      {
+        "heading": "Postcode Power Ups are a separate local offer",
+        "paragraphs": [
+          "Octopus also describes a local Postcode Power Ups scheme in selected areas of East and South East England. For eligible customers who opt in, it reimburses electricity used within the event window through account credit. The supplier says ordinary billing and payments continue, with the credit applied afterwards.",
+          "The local offer depends on an eligible area and connected smart-meter data. It is not a promise of free electricity throughout a county or across Britain. Check the actual invitation, including start and finish times. Any use outside the covered window remains subject to your normal tariff."
+        ]
+      },
+      {
+        "heading": "Weekend Happy Hours have another set of conditions",
+        "paragraphs": [
+          "The supplier’s winter announcement extends Weekend Happy Hours to 14 February 2027. Successful weekday Saving Sessions earn tokens that can be exchanged for selected free-hour slots. Two tokens per hour is described as typical, not an unconditional permanent rate: requirements and availability may change with market conditions.",
+          "Treat each offer as a small, conditional benefit alongside your main tariff. Do not choose a supplier solely because a promotional headline promises free power. Compare the everyday unit rates and standing charges, then consider how often your household could actually take part."
+        ]
+      },
+      {
+        "heading": "Make the reward useful",
+        "paragraphs": [
+          "Moving a task you already needed to do can be more useful than inventing extra consumption. Before starting, confirm the reward is points, account credit or a reserved free hour, and save the invitation if its conditions are unclear. Keep normal appliance safety precautions and avoid overloading sockets. A saving is not worth creating a hazard or using energy you would otherwise never have bought."
+        ]
+      }
+    ],
+    "nextSteps": ["Open your Octopus account or app directly and identify the exact offer.", "Check eligibility, opt-in confirmation, reward basis and session times.", "Keep your ordinary tariff costs in the comparison; events and rewards are not guaranteed."],
+    "sources": [
+      {"title": "Octopus Energy: Saving Sessions and the 2026 changes", "url": "https://octopus.energy/saving-sessions/"},
+      {"title": "Octopus Energy: local Postcode Power Ups", "url": "https://octopus.energy/power-ups/"},
+      {"title": "Octopus Energy: Weekend Happy Hours winter extension", "url": "https://octopus.energy/more-free-energy-octopus-extends-happy-hours-through-winter-following-massive-customer-demand/"}
+    ],
+    "related": ["lower-standing-charge-higher-bill", "fixed-tariff-changing-bill"],
+    "destination": {"site": "PowerGuardian", "label": "Estimate your ordinary energy costs", "url": "https://powerguardian.co.uk/energy-bill-calculator", "reason": "Put occasional rewards in context by checking the wider cost of your household’s energy use."}
+  },
+  {
+    "slug": "energy-payment-england-eligibility",
+    "title": "The £100 energy payment: your council tax band is the clue.",
+    "dek": "England’s January support is one payment per eligible household, delivered through councils. It is not a £100 credit for every energy account.",
+    "category": "Support",
+    "status": "Confirmed",
+    "statusDetail": "Official household factsheets confirm the scheme and eligibility date of 4 January 2027. Councils deliver payments from that date; individual payment dates vary.",
+    "checkedAt": "2026-12-29",
+    "reviewBy": "2027-01-05",
+    "appliesTo": "The England Household Energy Payment. This article does not determine entitlement under separate arrangements in Scotland, Wales or Northern Ireland.",
+    "catch": "The core scheme uses household and council tax rules, not the size of your energy bill. Some people facing high costs are outside it.",
+    "verdict": "Check your main-home council tax position and your council’s instructions. The council, rather than your energy supplier or this website, confirms eligibility and pays the support.",
+    "readMinutes": 2,
+    "sections": [
+      {
+        "heading": "Who is the main payment for?",
+        "paragraphs": [
+          "The Government’s England scheme provides a one-off £100 payment for eligible households occupying a band A–D property as their sole or main home on 4 January 2027. It is one payment for the household, even where several residents share council tax liability. It is not £100 per adult, fuel or meter.",
+          "A council tax bill reduced to zero does not automatically exclude you. Official guidance includes households receiving full local council tax support and certain exempt homes, including qualifying student-only households. There are special cases such as disabled band reductions. Ask the council about your circumstances rather than deciding eligibility from the amount you currently pay."
+        ]
+      },
+      {
+        "heading": "When and how does the money arrive?",
+        "paragraphs": [
+          "Payments begin from 4 January; that does not mean every eligible person is paid that morning. The Government expects the great majority by 31 March, and the scheme closes on 31 May 2027. Where the council holds verified council tax Direct Debit details and confirms eligibility, payment should usually arrive automatically in the bank account.",
+          "If it needs bank details, the council should explain how to supply them, including a route for people who cannot do so online. Where details are not supplied by 1 March, a council tax account credit is normally the alternative, although exceptions apply where the council does not hold the resident’s information. Follow the council’s instructions for your case."
+        ]
+      },
+      {
+        "heading": "Renting does not have one simple answer",
+        "paragraphs": [
+          "Being a tenant is not itself a disqualification. The relevant household, property and council tax arrangements matter. But the official factsheet excludes the core payment for an HMO where the landlord is liable for council tax. Do not assume the energy payer receives it regardless of that arrangement.",
+          "Councils have a separate discretionary fund for households facing hardship, including some outside the main scheme. Local eligibility and application processes matter; this is not a guaranteed replacement £100 for everyone who misses out. Councils are asked to publish their arrangements by 12 February 2027."
+        ]
+      },
+      {
+        "heading": "Check the message before sharing details",
+        "paragraphs": [
+          "Use your council’s website or a contact number found independently if an invitation is unexpected. Do not enter bank information through a search advert or an unverified text link. This article does not collect applications, bank details or identity documents. Outside England, check the relevant devolved government’s published arrangements; equivalent funding does not make these England rules UK-wide."
+        ]
+      }
+    ],
+    "nextSteps": ["Check your main home’s council tax band and who is liable on 4 January 2027.", "Read your council’s payment instructions, especially if you do not pay council tax by Direct Debit.", "If excluded and struggling, ask about the council’s discretionary support rather than assuming there is no help."],
+    "sources": [
+      {"title": "GOV.UK: Household Energy Payment 2027, household factsheet", "url": "https://www.gov.uk/government/publications/household-energy-payment-2027-factsheet-for-households/household-energy-payment-2027-factsheet-for-households"},
+      {"title": "GOV.UK: £100 Household Energy Payment factsheet", "url": "https://www.gov.uk/government/news/100-household-energy-payment-factsheet"},
+      {"title": "GOV.UK: guidance for billing authorities", "url": "https://www.gov.uk/government/publications/household-energy-payment-2027-guidance-for-billing-authorities"},
+      {"title": "DESNZ: Budget energy support and checking council contact", "url": "https://www.gov.uk/government/news/what-the-autumn-budget-2026-means-for-your-energy-bills"}
+    ],
+    "related": ["january-price-cap-fixed-tariffs", "fixed-tariff-changing-bill"],
+    "destination": {"site": "PowerGuardian", "label": "Explore further help with energy bills", "url": "https://powerguardian.co.uk/support", "reason": "Find broader support signposts if the payment does not resolve an affordability problem."}
+  },
+  {
+    "slug": "lower-standing-charge-higher-bill",
+    "title": "A lower standing charge can give you a higher bill.",
+    "dek": "A cheap daily fee is only half the tariff. Here is a simple break-even comparison using clearly labelled example rates.",
+    "category": "Tariffs",
+    "status": "Explained",
+    "statusDetail": "Illustrative tariff arithmetic, not a live supplier offer or a prediction of future government policy.",
+    "checkedAt": "2026-12-29",
+    "reviewBy": "2027-01-05",
+    "appliesTo": "Households comparing two single-rate tariffs with different daily standing charges and unit rates. Multi-rate tariffs require a separate day/night usage calculation.",
+    "catch": "A reduction paid once per day can be outweighed by a small increase paid on every kWh you use.",
+    "verdict": "Compare the complete annual cost at your own usage. A lower standing charge is most attractive when its unit-rate trade-off suits that usage.",
+    "readMinutes": 2,
+    "sections": [
+      {
+        "heading": "Start with both parts of the price",
+        "paragraphs": [
+          "The standing charge is paid daily regardless of usage. The unit charge is paid for each kWh. A tariff can reduce the first and raise the second, so advertising only the daily saving gives an incomplete picture. Ofgem’s work on lower standing-charge tariffs explicitly recognises that higher-consuming households can face higher costs.",
+          "Low usage should mean low actual kWh, not just a small monthly Direct Debit. A payment may be low because an account is in credit or the estimate is wrong. Find a reliable annual consumption figure, then consider known changes such as an electric vehicle or more people living at home."
+        ]
+      },
+      {
+        "heading": "An example where the winner changes",
+        "paragraphs": [
+          "These are invented electricity tariffs, with VAT already included and no discounts, bonuses or exit fees. Tariff A charges 55p a day plus 25p per kWh. Tariff B charges 20p a day plus 30p per kWh. Assume 365 days and unchanged rates throughout the comparison.",
+          "Tariff B saves 35p a day, or £127.75 a year, in standing charges. It also costs 5p more for every kWh. Dividing £127.75 by £0.05 gives a break-even point of 2,555kWh a year. Below that, B is cheaper under these assumptions; above it, A is cheaper.",
+          "At 1,500kWh, A costs £575.75 and B costs £523, making B £52.75 cheaper. At 4,000kWh, A costs £1,200.75 and B costs £1,273, making B £72.25 dearer. The tariffs have not changed. The household’s consumption has changed which one wins."
+        ]
+      },
+      {
+        "heading": "Use the formula on an actual offer",
+        "paragraphs": [
+          "For each tariff, calculate annual kWh multiplied by the unit rate, plus 365 multiplied by the daily standing charge. Keep all rates in pounds, or calculate in pence and divide the final result by 100. Calculate gas and electricity separately if both are changing, then include any unavoidable fees in the comparison.",
+          "This method assumes a single unit rate. An Economy 7 or other time-of-use tariff needs separate consumption for each charging period. A one-year comparison using today’s variable rates is a scenario, not a promise those rates stay unchanged. Compare contract lengths and eligibility as well as the arithmetic.",
+          "If a tariff is only marginally cheaper in your estimate, small changes in usage or rates could reverse the result. It is sensible to try a lower-usage and a higher-usage scenario before deciding. A prominent low daily fee should begin the comparison, not finish it."
+        ]
+      }
+    ],
+    "nextSteps": ["Get both tariffs’ unit rates and standing charges on the same VAT basis.", "Calculate costs using your annual kWh, then try a realistic higher and lower usage figure.", "Check eligibility, exit fees, tariff duration and any time-of-use conditions."],
+    "sources": [
+      {"title": "Ofgem: lower standing-charge tariffs, next steps", "url": "https://www.ofgem.gov.uk/policy/lower-standing-charge-tariffs-next-steps"},
+      {"title": "Ofgem: how your electricity or gas bill is calculated", "url": "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/how-your-electricity-or-gas-bill-calculated"},
+      {"title": "Citizens Advice: low and no standing-charge tariffs", "url": "https://www.citizensadvice.org.uk/consumer/energy/energy-supply/get-a-better-energy-deal/choosing-energy-tariff/"}
+    ],
+    "related": ["gas-standing-charges-removal", "fixed-tariff-changing-bill"],
+    "destination": {"site": "PowerGuardian", "label": "Calculate the full bill at your usage", "url": "https://powerguardian.co.uk/energy-bill-calculator", "reason": "Use actual unit rates, standing charges and kWh to put the complete tariff cost together."}
+  }
+]

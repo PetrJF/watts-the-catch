@@ -1,0 +1,386 @@
+[
+  {
+    "slug": "negative-electricity-prices",
+    "title": "Electricity prices went below zero. Why did your bill stay put?",
+    "dek": "A negative wholesale price is real. Whether you benefit depends on your tariff, the time you use electricity and the rest of your bill.",
+    "category": "Tariffs",
+    "status": "Explained",
+    "statusDetail": "Negative market prices do not automatically become negative household rates.",
+    "checkedAt": "2026-12-29",
+    "reviewBy": "2027-01-29",
+    "appliesTo": "Households in Great Britain considering a dynamic electricity tariff. Northern Ireland has different suppliers and tariff arrangements.",
+    "catch": "The market price in a headline is not necessarily the price on your meter.",
+    "verdict": "Check your actual half-hourly tariff rate. A few paid-to-use periods do not establish that a tariff is cheapest overall.",
+    "readMinutes": 2,
+    "sections": [
+      {
+        "heading": "Two prices, two different things",
+        "paragraphs": [
+          "Wholesale electricity is traded before it reaches your home. A negative market price means the price for a particular market period has fallen below zero; it does not cancel everybody's electricity bill. Your supplier also has other costs, and your retail contract determines what you pay. Ofgem explains that suppliers buy energy ahead and that changes in wholesale prices can take time to reach household tariffs.",
+          "If you have a fixed unit rate or an ordinary single-rate variable tariff, a negative-price headline does not change that contract for the afternoon. Nor does a smart meter by itself put you on a tariff that passes through those prices. Start with the tariff name and rate shown in your own account."
+        ]
+      },
+      {
+        "heading": "When paid-to-use electricity is possible",
+        "paragraphs": [
+          "Some dynamic tariffs can pass negative prices to customers. For example, Agile Octopus publishes half-hourly rates and uses half-hourly meter data for billing. It also has a daily standing charge and can have expensive periods. The supplier's terms and your quoted rates matter more than a screenshot from somebody else's account.",
+          "Consider a deliberately invented example, not a current offer: using 2kWh at minus 5p/kWh creates a 10p energy credit. Using another 2kWh later at 40p/kWh costs 80p. Together those periods cost 70p, before the standing charge. The exciting negative number tells you little about the complete bill."
+        ]
+      },
+      {
+        "heading": "Shift useful demand safely",
+        "paragraphs": [
+          "If your equipment supports safe scheduled charging, an EV or home battery may let you move useful demand into cheaper periods. Check the equipment instructions, tariff eligibility and the price of any electricity you still need at expensive times. Buying equipment purely to chase occasional negative prices needs a separate cost calculation.",
+          "Do not create waste just to earn a small credit or move unsafe appliance use into the night. London Fire Brigade advises against leaving washing machines, tumble dryers or dishwashers running overnight and unattended. Compare a representative month of your actual consumption across the whole tariff, including standing charges, rather than judging it on its best half-hour."
+        ]
+      }
+    ],
+    "nextSteps": [
+      "Check whether your tariff actually offers half-hourly prices and whether your smart-meter readings are working.",
+      "Compare total costs for your own usage, including expensive periods and the daily charge.",
+      "Only schedule equipment that is designed and installed for that use."
+    ],
+    "sources": [
+      {
+        "title": "Ofgem: Wholesale energy costs and your bills",
+        "url": "https://www.ofgem.gov.uk/blog/wholesale-energy-costs-and-your-bills"
+      },
+      {
+        "title": "Octopus Energy: Agile tariff and half-hourly pricing",
+        "url": "https://octopus.energy/smart/agile/"
+      },
+      {
+        "title": "London Fire Brigade: Bedtime fire-safety checks",
+        "url": "https://www.london-fire.gov.uk/safety/the-home/bedtime-checks"
+      }
+    ],
+    "related": [
+      "cheap-overnight-ev-charging",
+      "ai-data-centres-energy-bills"
+    ],
+    "destination": {
+      "site": "PowerGuardian",
+      "label": "Explore how different smart tariffs work",
+      "url": "https://powerguardian.co.uk/tariffs",
+      "reason": "A deeper explanation of tariff types if you want to investigate beyond this answer."
+    }
+  },
+  {
+    "slug": "cheap-overnight-ev-charging",
+    "title": "That cheap EV night rate has a daytime price tag",
+    "dek": "A low charging rate can save money. The winning deal is the one that lowers the cost of your car and home together.",
+    "category": "EV charging",
+    "status": "Explained",
+    "statusDetail": "Tariff suitability depends on the quoted day rate, standing charge, charging rules and compatible equipment.",
+    "checkedAt": "2026-12-29",
+    "reviewBy": "2027-01-29",
+    "appliesTo": "Drivers in Great Britain with access to home EV charging and a suitable electricity meter.",
+    "catch": "The advertised charging rate covers only part of your household's electricity use.",
+    "verdict": "Compare the complete annual electricity cost using realistic charging and household usage. Do not choose on the night rate alone.",
+    "readMinutes": 2,
+    "sections": [
+      {
+        "heading": "Your house joins the tariff too",
+        "paragraphs": [
+          "A home EV tariff can make charging much cheaper during its eligible periods. But the same electricity account usually serves the rest of your home. A different daytime rate or standing charge can absorb some of the car's savings, particularly if you drive relatively little or use a lot of electricity outside the cheap window.",
+          "The useful calculation is straightforward: add daytime kWh multiplied by the daytime rate, eligible off-peak kWh multiplied by the off-peak rate, and the standing charge for the same number of days. Include any other tariff bands and relevant fees. Then compare that total with the alternative using the same consumption. Use kWh drawn from the supply, rather than assuming all energy drawn reaches the car battery."
+        ]
+      },
+      {
+        "heading": "Cheap hours can come with conditions",
+        "paragraphs": [
+          "Check whether the low rate applies to the whole home during fixed hours, only to managed EV charging, or to a combination. Check the exact window, your car or charger's compatibility, smart-meter requirements and what happens when you override the schedule. Supplier rules are not interchangeable.",
+          "Octopus's current EV range illustrates the distinction: Intelligent Octopus Go uses a compatible car or charger for managed charging, while Octopus Go offers a fixed off-peak window. The supplier's smart-tariff terms set out metering and eligibility conditions. These are examples of what to examine, not a recommendation or a claim that either product is the cheapest. Obtain a current quote for your address."
+        ]
+      },
+      {
+        "heading": "Make the comparison fit your life",
+        "paragraphs": [
+          "A driver charging mainly at work will not receive the same home-tariff benefit as someone plugging in every evening. Count the charging you can realistically move, and keep unavoidable daytime cooking, heating and other consumption in the calculation. If you export solar electricity, check whether changing the import tariff also changes your export options.",
+          "Do not assume that laundry must run while you sleep to make a tariff worthwhile. London Fire Brigade advises against leaving washing machines, dishwashers and tumble dryers running overnight and unattended. Safe charging equipment and a realistic whole-house comparison matter more than squeezing every appliance into the cheapest hours."
+        ]
+      }
+    ],
+    "nextSteps": [
+      "Get the day rate, off-peak rate, standing charge and full eligibility terms for your address.",
+      "Use recent household and charging data to compare the total cost over the same period.",
+      "Check equipment compatibility and the charge for manual or urgent charging before switching."
+    ],
+    "sources": [
+      {
+        "title": "Octopus Energy: EV tariff features and eligibility",
+        "url": "https://octopus.energy/ev-tariffs/"
+      },
+      {
+        "title": "Octopus Energy: Smart tariff terms and conditions",
+        "url": "https://octopus.energy/policies/smart-tariffs-terms-and-condition/"
+      },
+      {
+        "title": "London Fire Brigade: Bedtime fire-safety checks",
+        "url": "https://www.london-fire.gov.uk/safety/the-home/bedtime-checks"
+      }
+    ],
+    "related": [
+      "negative-electricity-prices",
+      "business-energy-standing-charge"
+    ],
+    "destination": {
+      "site": "PowerGuardian",
+      "label": "Read the guide to smart electricity tariffs",
+      "url": "https://powerguardian.co.uk/tariffs",
+      "reason": "For more detail on the differences between Go, Agile and other smart tariffs."
+    }
+  },
+  {
+    "slug": "heating-on-low-all-day",
+    "title": "Heating on low all day: the answer changes with your system",
+    "dek": "The popular heating shortcut mixes up boilers and heat pumps. Saving energy should also keep your home safely warm.",
+    "category": "Heating",
+    "status": "Explained",
+    "statusDetail": "Energy Saving Trust distinguishes boiler scheduling from the steadier operation suited to heat pumps.",
+    "checkedAt": "2026-12-29",
+    "reviewBy": "2027-01-29",
+    "appliesTo": "UK households deciding how to run their heating. Individual health needs and heating-system instructions come first.",
+    "catch": "Low can mean a lower room temperature or a lower heating-water temperature. Those are different settings.",
+    "verdict": "For a boiler, heat when needed rather than assuming all-day heating is cheaper. For a heat pump, follow its designed schedule and controls. Keep occupied rooms comfortably warm.",
+    "readMinutes": 2,
+    "sections": [
+      {
+        "heading": "Start with the heating system",
+        "paragraphs": [
+          "For homes heated by a boiler, Energy Saving Trust says leaving the heating running continuously generally uses more energy than bringing it on when required. There is no universal money-saving rule that a boiler must stay on all day to avoid the cost of warming the house again. A timer should reflect when people actually need warmth.",
+          "Heat pumps need a different approach. They can work efficiently with longer, steadier operation, so repeatedly applying a boiler-style on-and-off routine may be unhelpful. Follow the system's controls and installer guidance. The room thermostat setting and the temperature of water sent around the heating system are separate matters; a claim about one does not automatically apply to the other."
+        ]
+      },
+      {
+        "heading": "A cheaper bill is not the only test",
+        "paragraphs": [
+          "The NHS advises heating your home to a temperature that is comfortable and, if possible, at least 18°C in regularly used rooms such as the living room and bedroom. It highlights the importance for people with a health condition. Some people need greater warmth. A generic savings tip should not override advice from your health team or leave someone cold for long periods.",
+          "Do not treat this as a challenge to delay heating until a particular month, or to turn it off regardless of who is at home. A household with someone at home all day has different needs from an empty property. If adequate warmth is unaffordable, seek help with bills and support entitlements rather than relying on an unsafe temperature target."
+        ]
+      },
+      {
+        "heading": "Test a sensible schedule",
+        "paragraphs": [
+          "Write down the system you have, its current schedule and the rooms you use. For a boiler, consider whether the timer heats the house unnecessarily while it is empty, allowing enough warm-up time before people return. Do not disable frost protection or change unfamiliar technical settings based on a social-media tip.",
+          "Compare energy use only alongside comfort and outside conditions. A colder week can increase consumption even if your controls improve. One day's bill cannot prove a universal saving, and changing several settings together makes it difficult to know what helped. If rooms remain cold or the controls are confusing, ask your installer or a qualified heating professional to explain the intended operation."
+        ]
+      }
+    ],
+    "nextSteps": [
+      "Identify whether you have a boiler, heat pump or another system before applying scheduling advice.",
+      "Keep regularly used rooms comfortably warm and follow individual health advice.",
+      "Review the timer and thermostat using your system's instructions; seek help with unfamiliar settings."
+    ],
+    "sources": [
+      {
+        "title": "Energy Saving Trust: When should I put my heating on?",
+        "url": "https://energysavingtrust.org.uk/when-to-put-heating-on/"
+      },
+      {
+        "title": "NHS: Winter health and keeping warm",
+        "url": "https://www.nhs.uk/live-well/seasonal-health/keep-warm-keep-well/"
+      }
+    ],
+    "related": [
+      "heat-network-price-cap",
+      "negative-electricity-prices"
+    ],
+    "destination": {
+      "site": "PowerGuardian",
+      "label": "Estimate a portable electric heater's running cost",
+      "url": "https://powerguardian.co.uk/tools/electric-heating-cost-calculator",
+      "reason": "Useful if you are considering supplementary electric heating; this calculator does not model a boiler or heat pump."
+    }
+  },
+  {
+    "slug": "heat-network-price-cap",
+    "title": "Ofgem regulates heat networks. That does not put your heat bill under the price cap",
+    "dek": "Shared heating has a different regulatory framework from a household gas or electricity tariff.",
+    "category": "Heating",
+    "status": "Confirmed",
+    "statusDetail": "Ofgem confirms that heat supplied through a heat network is outside the domestic energy price cap.",
+    "checkedAt": "2026-12-29",
+    "reviewBy": "2027-01-29",
+    "appliesTo": "Heat-network customers and people responsible for shared heating in England, Scotland and Wales. This is not a statement of Northern Ireland's rules.",
+    "catch": "Being regulated by Ofgem and being protected by the domestic price cap are different things.",
+    "verdict": "Check the heat bill and heat-supply agreement separately from your household electricity account. Ask how the charges are calculated and which complaints process applies.",
+    "readMinutes": 2,
+    "sections": [
+      {
+        "heading": "Heat is not the same product as gas",
+        "paragraphs": [
+          "A heat network supplies heating, hot water or cooling from a shared source to multiple properties. The network may buy gas or electricity, but the product delivered to your flat is heat. Ofgem expressly lists heat-network customers among those whose heat costs are not protected by the domestic energy price cap.",
+          "You might still have a separate household electricity account that qualifies for the cap. That does not bring the heat bill under it. Comparing a heat unit rate directly with a domestic gas unit rate can also mislead: the services and the costs included are different. Start by identifying which organisation bills you for each supply."
+        ]
+      },
+      {
+        "heading": "What regulation does mean",
+        "paragraphs": [
+          "Ofgem regulates heat networks in Great Britain, with a framework being introduced in phases. Its stated focus includes fair pricing, understandable bills, customer service and supply reliability. Operator and supplier responsibilities are distinct, although one organisation may do both. The supplier is normally the customer's first point of contact.",
+          "That framework is not a promise that your tariff will equal the household gas price cap, or that every price rise is prohibited. Ofgem notes that heat-network costs can be affected by wholesale prices, with the timing influenced by when the network bought its energy. The details of an individual charge still need checking against the agreement and applicable rules."
+        ]
+      },
+      {
+        "heading": "Four useful questions for a confusing bill",
+        "paragraphs": [
+          "Ask what period the bill covers, whether consumption is measured or estimated, what the fixed and variable charges pay for, and when the tariff was last changed. Request the explanation in writing and keep the bill, any tariff notice and the reply together. An understandable breakdown is more useful than comparing two unrelated headline rates.",
+          "If you dispute a bill, use the supplier's published complaints procedure and check current independent advice and redress routes. Do not assume that stopping payment is the appropriate response. Residents seeking help with their own bill do not need to buy an operator compliance pack. If you instead run the shared system, check your separate operator or supplier duties with Ofgem."
+        ]
+      }
+    ],
+    "nextSteps": [
+      "Identify your heat supplier and separate the heat charges from any domestic electricity bill.",
+      "Request the tariff, consumption basis and a breakdown of fixed charges.",
+      "For an unresolved problem, check the supplier's complaints process and Ofgem's current heat-network support information."
+    ],
+    "sources": [
+      {
+        "title": "Ofgem: Energy costs outside the domestic price cap",
+        "url": "https://www.ofgem.gov.uk/news/understand-your-energy-costs-if-you-are-not-protected-energy-price-cap"
+      },
+      {
+        "title": "Ofgem: Heat-network regulation, roles and support",
+        "url": "https://www.ofgem.gov.uk/low-carbon/heat-networks"
+      }
+    ],
+    "related": [
+      "heating-on-low-all-day",
+      "business-energy-standing-charge"
+    ],
+    "destination": {
+      "site": "EnergySector",
+      "label": "Run the free heat-network role checker",
+      "url": "https://energysector.co.uk/heat-networks/checker",
+      "reason": "For freeholders, managing organisations and others responsible for a network, rather than residents checking an individual bill."
+    }
+  },
+  {
+    "slug": "business-energy-standing-charge",
+    "title": "Your business energy rate looks cheap. Add the standing charge",
+    "dek": "The unit rate is only one part of a business electricity contract. Compare the whole cost on a consistent basis.",
+    "category": "Business",
+    "status": "Explained",
+    "statusDetail": "A fair comparison uses the same consumption, dates, charge components and tax treatment.",
+    "checkedAt": "2026-12-29",
+    "reviewBy": "2027-01-29",
+    "appliesTo": "UK businesses comparing electricity bills or quotes. Tax treatment depends on the supply, use and location.",
+    "catch": "A lower pence-per-kWh headline can sit beside higher fixed charges or other costs.",
+    "verdict": "Calculate total cost for the same period and usage. Use official consumption-band averages as context, not as a guaranteed available deal.",
+    "readMinutes": 2,
+    "sections": [
+      {
+        "heading": "Turn the bill into a comparable number",
+        "paragraphs": [
+          "An effective electricity price spreads the selected bill costs across the electricity used: cost in pounds multiplied by 100, divided by kWh. For an invented example, £250 of comparable electricity charges for 1,000kWh gives 25p/kWh. The usefulness of that number depends on being clear about what the £250 includes.",
+          "Include the standing charge for the same dates as the consumption. Identify other relevant supply charges, such as capacity charges, and avoid counting a charge twice if it is already built into the rate. Do not divide a whole month's charges by one week's consumption or include an old debt repayment as though it were the price of this month's electricity."
+        ]
+      },
+      {
+        "heading": "Compare like with like",
+        "paragraphs": [
+          "DESNZ publishes non-domestic electricity averages by consumption band, with versions including and excluding Climate Change Levy. Pick the appropriate band and published period, and read the table's definitions. An average paid by businesses with contracts agreed at different times is a reference point, not a quote you can necessarily obtain today.",
+          "Keep VAT and Climate Change Levy separate and match the benchmark's treatment. Do not simply add standard business tax rates to every supply. HMRC describes qualifying-use and small-supply rules, and CCL exemptions can apply. Current electricity VAT treatment also differs between Great Britain and Northern Ireland for qualifying supplies. Check the bill and current HMRC guidance or ask your accountant if classification is unclear."
+        ]
+      },
+      {
+        "heading": "Compare contracts as well as bills",
+        "paragraphs": [
+          "For two quotes, apply the same expected annual usage, time-of-day split and contract dates to each. Include the fixed charges, and ask which components may change during a supposedly fixed contract. A high standing charge has a larger effect per kWh on a lightly used premises than on a busy site.",
+          "An above-average result is a reason to investigate, not proof that the supplier has overcharged you. Check readings, the contract, included services, renewal timing and any broker costs before deciding. Ask for a written total-cost comparison. A small headline unit-rate saving can disappear once the rest of the agreement is included."
+        ]
+      }
+    ],
+    "nextSteps": [
+      "Gather the bill's dates, kWh, standing charge, other supply charges, VAT and CCL.",
+      "Compare the same consumption and period, clearly stating which taxes and charges are included.",
+      "Use the appropriate official consumption-band average as a prompt for questions, not a promised saving."
+    ],
+    "sources": [
+      {
+        "title": "DESNZ: Non-domestic gas and electricity price tables",
+        "url": "https://www.gov.uk/government/statistical-data-sets/gas-and-electricity-prices-in-the-non-domestic-sector"
+      },
+      {
+        "title": "HMRC: Fuel and power, VAT Notice 701/19",
+        "url": "https://www.gov.uk/guidance/vat-on-fuel-and-power-notice-70119"
+      },
+      {
+        "title": "GOV.UK: Climate Change Levy and exemptions",
+        "url": "https://www.gov.uk/green-taxes-and-reliefs/climate-change-levy"
+      }
+    ],
+    "related": [
+      "heat-network-price-cap",
+      "cheap-overnight-ev-charging"
+    ],
+    "destination": {
+      "site": "EnergySector",
+      "label": "Check your business electricity costs",
+      "url": "https://energysector.co.uk/check",
+      "reason": "A free way to organise a bill comparison and identify questions to raise with your supplier."
+    }
+  },
+  {
+    "slug": "ai-data-centres-energy-bills",
+    "title": "Will that giant AI data centre put up your energy bill?",
+    "dek": "More electricity demand matters. An announced megawatt figure still cannot tell you the cost to your household.",
+    "category": "Big claims",
+    "status": "Explained",
+    "statusDetail": "System demand forecasts are not measurements of an individual project's effect on household bills.",
+    "checkedAt": "2026-12-29",
+    "reviewBy": "2027-01-29",
+    "appliesTo": "Readers assessing UK data-centre headlines. The NESO evidence discussed concerns the Great Britain electricity system.",
+    "catch": "Announced capacity, electricity actually consumed and a household bill increase are three different claims.",
+    "verdict": "Treat future demand as a planning issue. Do not attach a personal bill increase to a project without evidence that connects its operation, system costs and customer charges.",
+    "readMinutes": 2,
+    "sections": [
+      {
+        "heading": "A megawatt announcement is not a meter reading",
+        "paragraphs": [
+          "A proposal for a large data centre can describe its intended capacity years before the site operates. Planning permission, funding, construction and a usable electricity connection are separate milestones. Adding up announced capacity and calling it today's electricity use skips those checks and can count projects that are delayed or never built.",
+          "Units also matter. Megawatts describe power; megawatt-hours describe energy over time. A headline may refer to IT equipment capacity or to the wider site's electrical demand. Those numbers are not interchangeable. To estimate annual consumption, you need a clearly defined figure, operating hours and realistic utilisation, rather than assuming every announced megawatt runs continuously at full load."
+        ]
+      },
+      {
+        "heading": "Why the system still needs to plan for growth",
+        "paragraphs": [
+          "NESO's Future Energy Scenarios 2025 report models different paths for data-centre demand. They depend on assumptions about growth, efficiency and how quickly sites reach operating load. Scenarios help assess possible futures; they do not certify that every proposed project will happen or assign a precise extra charge to your household.",
+          "The same 2025 report discusses where future demand might be located and whether some cooling or non-time-critical computing demand could shift away from peak periods. Location and timing can change the effect on the system. These are modelling considerations, not evidence of a particular project's household bill impact."
+        ]
+      },
+      {
+        "heading": "The missing steps between a project and your bill",
+        "paragraphs": [
+          "Ofgem explains that wholesale energy costs are only part of the bill and that suppliers' advance purchasing can delay changes reaching customers. A claim about a particular project's bill impact therefore needs more than a large capacity figure: it needs assumptions about additional demand and supply, relevant network costs, how costs are allocated and the tariff period affected.",
+          "That does not prove data centres have no effect. It means the effect cannot be read straight from a press release. Ask whether a story describes a proposal, an approved development, construction or measured operation. Then ask what evidence supports any household-cost claim. If the story has no calculation connecting those stages, the honest answer is that the personal bill impact has not been established."
+        ]
+      }
+    ],
+    "nextSteps": [
+      "Check the project's planning and construction status before treating announced capacity as operating demand.",
+      "Identify whether the figure is IT load, site power capacity or energy consumed over time.",
+      "Look for an explicit model and assumptions behind any claimed household bill increase."
+    ],
+    "sources": [
+      {
+        "title": "NESO: Future Energy Scenarios 2025, data-centre modelling",
+        "url": "https://www.neso.energy/document/364541/download"
+      },
+      {
+        "title": "Ofgem: Wholesale energy costs and your bills",
+        "url": "https://www.ofgem.gov.uk/blog/wholesale-energy-costs-and-your-bills"
+      }
+    ],
+    "related": [
+      "negative-electricity-prices",
+      "business-energy-standing-charge"
+    ],
+    "destination": {
+      "site": "AI Energy Intelligence",
+      "label": "Explore the UK data-centre project tracker",
+      "url": "https://aienergyintelligence.co.uk/uk-data-centre-tracker",
+      "reason": "Check recorded project stages and public evidence; the tracker is not a household bill-impact calculator."
+    }
+  }
+]

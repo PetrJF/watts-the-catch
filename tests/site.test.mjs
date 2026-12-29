@@ -1,0 +1,329 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const dist = path.join(root, 'dist');
+const articles = (await Promise.all(['articles-households.json', 'articles-decisions.json'].map(file =>
+  fs.readFile(path.join(root, 'content', file), 'utf8').then(JSON.parse)))).flat();
+const sourceScript = await fs.readFile(path.join(root, 'public/assets/app.js'), 'utf8');
+const categories = new Set(['Bills', 'Tariffs', 'Support', 'EV charging', 'Heating', 'Business', 'Big claims']);
+const destinations = new Map([
+  ['PowerGuardian', 'powerguardian.co.uk'], ['EVGuardian', 'evguardian.co.uk'],
+  ['EnergySector', 'energysector.co.uk'], ['AI Energy Intelligence', 'aienergyintelligence.co.uk']
+]);
+const decode = value => String(value).replace(/&(amp|quot|apos|lt|gt|#39|#x27);/g, (_, entity) =>
+  ({ amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', '#39': "'", '#x27': "'" }[entity]));
+const normalise = value => decode(value).replace(/\s+/g, ' ').trim();
+const bodyText = html => normalise(html.replace(/<head\b[^>]*>[\s\S]*?<\/head>/gi, '')
+  .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '').replace(/<[^>]+>/g, ' '));
+function attributes(tag) {
+  return Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)]
+    .map(match => [match[1].toLowerCase(), decode(match[2] ?? match[3])]));
+}
+function canonical(html) {
+  const matches = [...html.matchAll(/<link\b[^>]*>/gi)].map(match => attributes(match[0]))
+    .filter(attrs => attrs.rel === 'canonical');
+  assert.equal(matches.length, 1, 'each page must have exactly one canonical');
+  return matches[0].href;
+}
+function secureURL(value, description) {
+  assert.equal(typeof value, 'string', `${description} must be a URL string`);
+  assert.ok(value.length > 0 && value === value.trim(), `${description} is empty or padded`);
+  assert.ok(!/[\s<>]/.test(value), `${description} contains malformed URL characters`);
+  const url = new URL(value);
+  assert.equal(url.protocol, 'https:', `${description} must use HTTPS`);
+  assert.equal(url.username + url.password, '', `${description} must not embed credentials`);
+  assert.ok(url.hostname.includes('.'), `${description} must name a public host`);
+  return url;
+}
+function validDate(value, description) {
+  assert.match(value, /^\d{4}-\d{2}-\d{2}$/, description);
+  assert.equal(new Date(value + 'T12:00:00Z').toISOString().slice(0, 10), value, description);
+}
+async function walk(directory) {
+  const entries = await fs.readdir(directory, { withFileTypes: true });
+  return (await Promise.all(entries.map(entry => entry.isDirectory()
+    ? walk(path.join(directory, entry.name)) : path.join(directory, entry.name)))).flat();
+}
+function routeFile(url) {
+  const pathname = decodeURIComponent(url.pathname);
+  const file = path.resolve(dist, '.' + pathname, pathname.endsWith('/') ? 'index.html' : '');
+  assert.ok(file.startsWith(dist + path.sep), `route escapes output directory: ${url.href}`);
+  return file;
+}
+
+test('the pilot contains 12 complete, individually reviewable articles', () => {
+  assert.equal(articles.length, 12);
+  assert.equal(new Set(articles.map(article => article.slug)).size, 12, 'duplicate slug');
+  assert.equal(new Set(articles.map(article => article.title.toLowerCase())).size, 12, 'duplicate title');
+  const slugs = new Set(articles.map(article => article.slug));
+  for (const article of articles) {
+    assert.match(article.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    for (const key of ['title', 'dek', 'statusDetail', 'appliesTo', 'catch', 'verdict']) {
+      assert.equal(typeof article[key], 'string', `${article.slug}: ${key}`);
+      assert.ok(article[key].trim().length > 12, `${article.slug}: missing ${key}`);
+      assert.ok(!/<\/?[a-z][^>]*>/i.test(article[key]), `${article.slug}: HTML in ${key}`);
+    }
+    assert.ok(categories.has(article.category), `${article.slug}: invalid topic`);
+    assert.ok(['Explained', 'Confirmed', 'Planned'].includes(article.status));
+    assert.ok(Number.isInteger(article.readMinutes) && article.readMinutes > 0);
+    validDate(article.checkedAt, `${article.slug}: checkedAt`);
+    validDate(article.reviewBy, `${article.slug}: reviewBy`);
+    assert.equal(article.checkedAt, '2026-12-29', 'pilot research date must be explicit');
+    assert.ok(article.reviewBy > article.checkedAt, `${article.slug}: review precedes research`);
+    assert.ok(article.sections.length >= 3, `${article.slug}: incomplete explanation`);
+    const words = article.sections.flatMap(section => {
+      assert.ok(section.heading.trim().length > 0);
+      assert.ok(section.paragraphs.length > 0);
+      section.paragraphs.forEach(paragraph => {
+        assert.equal(typeof paragraph, 'string');
+        assert.ok(paragraph.trim().length > 20);
+        assert.ok(!/<\/?[a-z][^>]*>/i.test(paragraph), `${article.slug}: raw HTML in copy`);
+      });
+      return section.paragraphs;
+    }).join(' ').split(/\s+/).length;
+    assert.ok(words >= 300 && words <= 500, `${article.slug}: ${words} body words`);
+    assert.ok(article.nextSteps.length >= 2 && article.nextSteps.every(step => step.trim().length > 10));
+    assert.ok(article.related.length >= 2, `${article.slug}: no useful onward reading`);
+    assert.equal(new Set(article.related).size, article.related.length, 'duplicate related stories');
+    article.related.forEach(slug => assert.ok(slug !== article.slug && slugs.has(slug), `${article.slug}: broken related story ${slug}`));
+    assert.ok(article.sources.length >= 2, `${article.slug}: insufficient sources`);
+    assert.equal(new Set(article.sources.map(source => source.url)).size, article.sources.length);
+    article.sources.forEach(source => {
+      assert.ok(source.title.trim().length > 8);
+      secureURL(source.url, `${article.slug}: source`);
+    });
+    const destination = secureURL(article.destination.url, `${article.slug}: destination`);
+    assert.equal(destination.hostname.replace(/^www\./, ''), destinations.get(article.destination.site), `${article.slug}: destination must match the disclosed owned site`);
+    assert.ok(article.destination.label.trim() && article.destination.reason.trim());
+  }
+});
+
+test('worked figures are clearly labelled as examples rather than live offers', () => {
+  const examples = [
+    ['gas-standing-charges-removal', /illustration, not a forecast/i, /invented example/i],
+    ['fixed-tariff-changing-bill', /illustrative electricity rate/i, /simple illustration/i],
+    ['lower-standing-charge-higher-bill', /invented electricity tariffs/i, /assume 365 days/i],
+    ['negative-electricity-prices', /invented example, not a current offer/i],
+    ['business-energy-standing-charge', /invented example/i]
+  ];
+  for (const [slug, ...labels] of examples) {
+    const copy = articles.find(article => article.slug === slug).sections.flatMap(section => section.paragraphs).join(' ');
+    labels.forEach(label => assert.match(copy, label, `${slug}: example could be mistaken for a current rate`));
+  }
+  const ev = articles.find(article => article.slug === 'cheap-overnight-ev-charging');
+  assert.doesNotMatch(ev.sections.flatMap(section => section.paragraphs).join(' '), /\d+(?:\.\d+)?\s*p\s*(?:\/|per\s*)kWh/i, 'EV guide must not silently introduce a supposedly current tariff rate');
+});
+
+test('all explanations, sources and ownership disclosure are present in static HTML', async () => {
+  for (const article of articles) {
+    const html = await fs.readFile(path.join(dist, 'stories', article.slug, 'index.html'), 'utf8');
+    const text = bodyText(html);
+    for (const content of [article.title, article.dek, article.catch, article.verdict, article.appliesTo,
+      article.statusDetail, ...article.sections.flatMap(section => [section.heading, ...section.paragraphs]), ...article.nextSteps]) {
+      assert.ok(text.includes(normalise(content)), `${article.slug}: missing server-rendered copy: ${content.slice(0, 65)}`);
+    }
+    const links = [...html.matchAll(/<a\b[^>]*>/gi)].map(match => attributes(match[0]).href);
+    for (const source of article.sources) {
+      assert.ok(text.includes(normalise(source.title)), `${article.slug}: missing source label`);
+      assert.ok(links.includes(source.url), `${article.slug}: missing clickable original source`);
+    }
+    assert.ok(text.includes(`${article.destination.site} is another site from our publisher.`), `${article.slug}: missing ownership disclosure`);
+    assert.match(text, /read this explanation in full without visiting it/i);
+    assert.match(html, new RegExp(`data-review-by="${article.reviewBy}"`));
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, `${article.slug}: ambiguous page heading`);
+  }
+});
+
+test('every published page has a distinct canonical and usable internal links, assets and anchors', async () => {
+  const files = (await walk(dist)).filter(file => file.endsWith('.html'));
+  assert.equal(files.length, 18, '12 stories, home, four information pages and a custom 404 are required');
+  const canonicals = new Set();
+  const origin = new URL(canonical(await fs.readFile(path.join(dist, 'index.html'), 'utf8'))).origin;
+  for (const file of files) {
+    const html = await fs.readFile(file, 'utf8');
+    const current = secureURL(canonical(html), `${path.relative(dist, file)} canonical`);
+    assert.equal(current.origin, origin, 'canonical points to another site');
+    assert.equal(current.search + current.hash, '', 'canonical contains tracking or fragment');
+    assert.ok(!canonicals.has(current.href), `duplicate canonical: ${current.href}`);
+    canonicals.add(current.href);
+    assert.equal(routeFile(current), file, 'canonical does not match its actual output page');
+    const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => decode(match[1]));
+    assert.equal(new Set(ids).size, ids.length, `duplicate anchor ID in ${file}`);
+    for (const tag of html.matchAll(/<(?:a|link|script|img|source)\b[^>]*>/gi)) {
+      const attrs = attributes(tag[0]);
+      for (const name of ['href', 'src']) {
+        if (!(name in attrs)) continue;
+        const raw = attrs[name];
+        assert.ok(raw.length > 0 && raw === raw.trim(), `${file}: empty or padded ${name}`);
+        assert.ok(!/[\s<>]/.test(raw), `${file}: malformed ${name}: ${raw}`);
+        assert.doesNotMatch(raw, /^(?:javascript|data|http):/i, `${file}: unsafe or insecure link`);
+        const target = new URL(raw, current);
+        if (target.origin !== origin) { secureURL(target.href, `${file}: external link`); continue; }
+        const targetFile = routeFile(target);
+        assert.ok((await fs.stat(targetFile)).isFile(), `${file}: missing local target ${raw}`);
+        if (target.hash) {
+          const targetHTML = await fs.readFile(targetFile, 'utf8');
+          const targetIds = [...targetHTML.matchAll(/\bid="([^"]+)"/g)].map(match => decode(match[1]));
+          assert.ok(targetIds.includes(decodeURIComponent(target.hash.slice(1))), `${file}: missing anchor ${raw}`);
+        }
+      }
+    }
+  }
+});
+
+test('article structured data describes the actual visible article and source dates', async () => {
+  for (const article of articles) {
+    const html = await fs.readFile(path.join(dist, 'stories', article.slug, 'index.html'), 'utf8');
+    const scripts = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+    assert.equal(scripts.length, 1, `${article.slug}: missing or conflicting structured data`);
+    const schema = JSON.parse(scripts[0][1]);
+    assert.equal(schema['@context'], 'https://schema.org');
+    assert.equal(schema['@type'], 'Article');
+    assert.equal(schema.headline, article.title);
+    assert.equal(schema.description, article.dek);
+    assert.equal(schema.mainEntityOfPage, canonical(html));
+    validDate(schema.datePublished, `${article.slug}: publication date`);
+    validDate(schema.dateModified, `${article.slug}: modification date`);
+    assert.equal(schema.dateModified, article.checkedAt);
+    assert.ok(schema.datePublished <= schema.dateModified, `${article.slug}: published after its latest check`);
+    assert.equal(schema.inLanguage, 'en-GB');
+    assert.ok(schema.wordCount >= 300, `${article.slug}: incomplete article schema`);
+    assert.ok(schema.author?.name && schema.publisher?.name);
+    secureURL(schema.author.url, `${article.slug}: author URL`);
+    secureURL(schema.publisher.url, `${article.slug}: publisher URL`);
+    assert.deepEqual(schema.citation, article.sources.map(source => source.url));
+  }
+});
+
+test('sitemap and feed expose every story and exclude the error page', async () => {
+  const sitemap = await fs.readFile(path.join(dist, 'sitemap.xml'), 'utf8');
+  const entries = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => decode(match[1]));
+  assert.equal(entries.length, 17);
+  assert.equal(new Set(entries).size, entries.length, 'duplicate sitemap entries');
+  const routes = new Set(entries.map(value => secureURL(value, 'sitemap URL').pathname));
+  for (const route of ['/', '/about/', '/privacy/', '/useful-tools/', '/what-changes-next/',
+    ...articles.map(article => `/stories/${article.slug}/`)]) assert.ok(routes.has(route), `not discoverable: ${route}`);
+  assert.ok(!routes.has('/404.html'));
+  for (const entry of entries) {
+    const html = await fs.readFile(routeFile(new URL(entry)), 'utf8');
+    assert.equal(canonical(html), entry);
+    assert.doesNotMatch(html, /name="robots"\s+content="[^"]*noindex/i, `sitemap points to noindex page ${entry}`);
+  }
+  const error = await fs.readFile(path.join(dist, '404.html'), 'utf8');
+  assert.match(error, /name="robots"\s+content="noindex/);
+  const feed = await fs.readFile(path.join(dist, 'feed.xml'), 'utf8');
+  const items = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)];
+  assert.equal(items.length, 12);
+  const feedURLs = items.map(match => decode(match[1].match(/<link>([^<]+)<\/link>/)[1]));
+  articles.forEach(article => assert.ok(feedURLs.some(value => new URL(value).pathname === `/stories/${article.slug}/`)));
+});
+
+// A deliberately small DOM substitute exercises behaviour without downloading a browser package.
+// Nodes correspond to the published controls; no production functions are imported or duplicated.
+class Element {
+  constructor({ dataset = {}, hidden = false, value = '', textContent = '' } = {}) {
+    Object.assign(this, { dataset, hidden, value, textContent, attrs: new Map(), listeners: new Map(), children: new Map() });
+  }
+  setAttribute(name, value) { this.attrs.set(name, String(value)); }
+  getAttribute(name) { return this.attrs.get(name) ?? null; }
+  addEventListener(name, callback) { this.listeners.set(name, [...(this.listeners.get(name) || []), callback]); }
+  async fire(name, event = {}) { await Promise.all((this.listeners.get(name) || []).map(callback => callback(event))); }
+  focus() { this.focused = true; }
+  querySelector(selector) { return this.children.get(selector) || null; }
+}
+function boot({ href = 'https://example.test/', now = '2026-12-29T12:00:00Z', reviewBy = '2027-01-05', dates = [] } = {}) {
+  const selectors = new Map();
+  const add = (selector, options) => { const element = new Element(options); selectors.set(selector, element); return element; };
+  const search = add('#article-search');
+  const controls = add('#search-controls', { hidden: true });
+  const count = add('#result-count');
+  const empty = add('#empty-state', { hidden: true });
+  const reset = add('#clear-search');
+  const menu = add('.menu-toggle'); menu.setAttribute('aria-expanded', 'false');
+  const nav = add('.primary-nav', { dataset: { open: 'false' } });
+  const share = add('#share-article', { hidden: true });
+  const feedback = add('#share-status');
+  selectors.set('link[rel="canonical"]', { href: 'https://example.test/stories/original/' });
+  const cards = articles.map(article => new Element({ dataset: {
+    category: article.category, search: [article.title, article.dek, article.catch, ...article.sections.flatMap(section => section.paragraphs)].join(' ')
+  } }));
+  const filters = ['All', ...new Set(articles.map(article => article.category))].map(filter => new Element({ dataset: { filter } }));
+  const notice = new Element({ dataset: { reviewBy }, hidden: true });
+  const events = dates.map(date => { const element = new Element({ dataset: { eventDate: date } }); element.children.set('[data-date-state]', new Element()); return element; });
+  const document = new Element();
+  document.title = 'A pilot story';
+  document.documentElement = { classList: { add() {} } };
+  document.querySelector = selector => selectors.get(selector) || null;
+  document.querySelectorAll = selector => ({ '[data-story]': cards, '[data-filter]': filters, '[data-review-by]': [notice], '[data-event-date]': events }[selector] || []);
+  const location = { href, search: new URL(href).search };
+  const history = { replaceState(_state, _unused, url) { location.href = String(url); location.search = new URL(url).search; } };
+  class Clock extends Date { constructor(...args) { super(...(args.length ? args : [now])); } static now() { return new Date(now).getTime(); } }
+  const clipboard = [];
+  vm.runInNewContext(sourceScript, { document, location, history, URL, URLSearchParams, Intl, Date: Clock,
+    navigator: { clipboard: { async writeText(value) { clipboard.push(value); } } } }, { timeout: 1000 });
+  return { search, controls, count, empty, reset, menu, nav, share, feedback, cards, filters, notice, events, document, location, clipboard };
+}
+
+test('search supports keyboard input, category combinations, no matches and a complete reset', async () => {
+  const app = boot();
+  assert.equal(app.controls.hidden, false);
+  assert.equal(app.cards.filter(card => !card.hidden).length, 12);
+  app.search.value = '  STANDING  ';
+  await app.search.fire('input');
+  const matches = app.cards.filter(card => !card.hidden);
+  assert.ok(matches.length > 0 && matches.length < 12, 'query does not narrow the stories');
+  assert.ok(matches.every(card => /standing/i.test(card.dataset.search)));
+  const business = app.filters.find(button => button.dataset.filter === 'Business');
+  await business.fire('click');
+  assert.equal(app.cards.filter(card => !card.hidden).length, 1);
+  assert.equal(business.getAttribute('aria-pressed'), 'true');
+  assert.match(app.count.textContent, /^1 story in Business/);
+  app.search.value = '<script>not-a-real-energy-topic</script>';
+  await app.search.fire('input');
+  assert.equal(app.cards.filter(card => !card.hidden).length, 0);
+  assert.equal(app.empty.hidden, false);
+  await app.reset.fire('click');
+  assert.equal(app.cards.filter(card => !card.hidden).length, 12);
+  assert.equal(app.empty.hidden, true);
+  assert.equal(app.search.value, '');
+  assert.equal(app.search.focused, true);
+  assert.equal(new URL(app.location.href).search, '');
+});
+
+test('shared search URLs restore filters and ignore unknown categories', () => {
+  const app = boot({ href: 'https://example.test/?q=standing&topic=Business' });
+  assert.equal(app.cards.filter(card => !card.hidden).length, 1);
+  assert.equal(app.search.value, 'standing');
+  const unknown = boot({ href: 'https://example.test/?topic=not-a-category' });
+  assert.equal(unknown.cards.filter(card => !card.hidden).length, 12);
+  assert.equal(new URL(unknown.location.href).searchParams.has('topic'), false);
+});
+
+test('review notices become visible on their due date using the London calendar', () => {
+  assert.equal(boot({ now: '2027-01-04T23:59:00Z', reviewBy: '2027-01-05' }).notice.hidden, true);
+  assert.equal(boot({ now: '2027-01-05T00:00:00Z', reviewBy: '2027-01-05' }).notice.hidden, false, 'due-today article must not look freshly checked');
+  assert.equal(boot({ now: '2027-06-30T23:30:00Z', reviewBy: '2027-07-01' }).notice.hidden, false, 'BST crosses midnight before UTC');
+  const app = boot({ now: '2027-06-30T23:30:00Z', dates: ['2027-06-30', '2027-07-01', '2027-07-02'] });
+  assert.deepEqual(app.events.map(event => event.querySelector('[data-date-state]').textContent),
+    ['Date passed — check the latest position', 'Scheduled for today', 'Upcoming']);
+});
+
+test('mobile menu is keyboard-dismissable and sharing copies the canonical URL', async () => {
+  const app = boot({ href: 'https://example.test/?q=standing' });
+  await app.menu.fire('click');
+  assert.equal(app.menu.getAttribute('aria-expanded'), 'true');
+  assert.equal(app.nav.dataset.open, 'true');
+  await app.document.fire('keydown', { key: 'Escape' });
+  assert.equal(app.menu.getAttribute('aria-expanded'), 'false');
+  assert.equal(app.nav.dataset.open, 'false');
+  assert.equal(app.menu.focused, true);
+  assert.equal(app.share.hidden, false);
+  await app.share.fire('click');
+  assert.deepEqual(app.clipboard, ['https://example.test/stories/original/']);
+  assert.match(app.feedback.textContent, /copied/i);
+});

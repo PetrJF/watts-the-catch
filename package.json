@@ -1,0 +1,12 @@
+{
+  "name": "watts-the-catch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small, source-led UK energy publication.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "preview": "node scripts/serve.mjs"
+  }
+}

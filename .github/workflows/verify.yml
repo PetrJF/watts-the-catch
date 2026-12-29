@@ -1,0 +1,35 @@
+name: Verify pilot
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Build the static site
+        run: node scripts/build.mjs
+      - name: Check articles, links and behaviour
+        run: node --test tests/site.test.mjs
+      - name: Install isolated browser-test dependency
+        run: npm install --no-save --package-lock=false @playwright/test@1.66.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Desktop and mobile browser checks
+        run: npx playwright test
+      - name: Save test results and review screenshots
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: pilot-browser-verification
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
