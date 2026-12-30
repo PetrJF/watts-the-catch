@@ -1,6 +1,6 @@
 # Watt’s the Catch?
 
-A small UK energy publication with 12 complete, source-led articles, a topic/search index, a dated changes calendar and clearly disclosed links to the publisher’s relevant energy sites.
+A small UK energy publication with 12 complete, source-led articles, a topic/search index, a dated changes calendar, an interactive “Does this affect me?” journey and a whole-home EV tariff comparison. Relevant external tools use descriptive links and visible shared-publisher disclosure.
 
 Publisher: Peter Flynn. No Lovable development requests or credits are used.
 
@@ -10,23 +10,33 @@ Requires Node.js 22.16 or newer. No production dependencies.
 
 ```sh
 node scripts/build.mjs
-node --test tests/site.test.mjs
+node --test tests/*.test.mjs
 node scripts/serve.mjs
 ```
 
 Local preview: http://127.0.0.1:4173. Deploy the generated `dist` directory with a static host that serves directory index files and `404.html` for missing paths. `_headers` contains security header rules for compatible hosts; verify them on the chosen host.
 
-The GitHub verification workflow builds, runs content/structure/interaction checks and tests Chromium at 1440px, 390px and 320px. Browser-test dependencies are isolated to CI; the website itself uses no framework or remote assets. Verification artifacts include screenshots for visual review.
+The GitHub verification workflow builds, runs 35 content, arithmetic, structure, interaction and asset checks, and runs 36 Chromium browser checks across 1440px, 390px and 320px. Browser-test dependencies are isolated to CI; the website itself uses no framework or remote assets. Verification artifacts include screenshots for visual review. The build creates 19 canonical sitemap routes and a separate noindex 404 page.
+
+## Decision tools
+
+`/does-this-affect-me/` offers five topics and 16 situations. Each answer explains the relevant boundary, gives practical checks, links to a full article and offers a purposeful next step. Great Britain, Northern Ireland, household, business and heat-network routes retain their different scopes. The journey does not decide personal eligibility or make a tariff or legal recommendation. All answers remain available without JavaScript. Edit `content/journeys.json`; the renderer and enhancement are `scripts/journey-page.mjs` and `public/assets/journey.js`.
+
+`/ev-tariff-comparison/` compares two electricity quotes using the same annual grid-import kWh, including home charging. Each tariff has its own day rate, off-peak rate, achievable eligible off-peak share and daily standing charge. Use VAT-inclusive rates. The result separates electricity and standing charges, compares annual totals, and finds tariff B’s off-peak crossover while keeping tariff A’s quoted share fixed. Zero usage, equal rates, reversed rate ordering, endpoint equality and unreachable crossovers are handled explicitly.
+
+The calculator starts blank. An optional illustration loads clearly fictitious figures; edits hide stale results, and clearing removes all inputs. It assumes 365 days, unchanged usage and two unchanged non-negative rates per tariff. It excludes installation and other one-off costs, exit fees, rewards, export income and public charging. It does not add charging or supply losses to a meter-based total or model half-hourly prices, negative prices, tiered rates or multiple off-peak bands. An arithmetic crossover does not establish that the required share is achievable or that a tariff is available. Check actual quote terms and eligibility.
+
+The calculator model and browser enhancement are `public/assets/ev-tariff.js`; its page renderer is `scripts/ev-tariff-page.mjs`. Both new features use scoped CSS, bundled into the existing content-fingerprinted assets by `scripts/build.mjs`. No backend, accounts or production dependencies were added.
 
 ## Editorial updates
 
 Edit `content/articles-households.json` or `content/articles-decisions.json`, verify original sources, update `checkedAt` and `reviewBy`, then rebuild and test. Keep announced plans separate from effective changes. Never refresh a checked date without a substantive source check. Browser warnings appear on and after the review date. Update the calendar and dated site copy in `scripts/build.mjs` where necessary.
 
-Sources and content were checked on 29 December 2026. Financial examples are illustrative, not personal advice. The data-centre article was independently reviewed and a mismatched source removed before delivery.
+Article sources and content were checked on 29 December 2026. Financial examples are illustrative, not personal advice. The data-centre article was independently reviewed and a mismatched source removed before delivery.
 
 ## Privacy and referrals
 
-No visitor database, accounts, ads or analytics scripts. Topic search runs in the browser. Related-site links have non-personal UTM attribution tags. Destination sites handle their own analytics and signup consent. No claim is made that this pilot already measures conversions. Search terms in a shared/reloaded URL may be present in host request logs.
+No visitor database, accounts, ads or analytics scripts. Topic search, journey choices and tariff calculations run in the browser. Calculator figures are not sent to a server, stored in cookies or browser storage, or added to URLs. The calculator form remains hidden until its local submission handler is installed, and inputs have no form names. Journey selections may appear as URL fragments and remain in browser history. Related-site links have non-personal UTM attribution tags. Destination sites handle their own analytics and signup consent. No claim is made that this pilot already measures conversions. Search terms in a shared/reloaded URL may be present in host request logs.
 
 Article referrals use descriptive text links after the practical next steps, with nearby shared-publisher disclosure. The useful-tools page links to specific household, EV charging, business electricity and data-centre tools rather than homepages. EVGuardian is the motoring destination. Keep each link’s purpose and limitations accurate, preserve original article sources and checked dates when changing only referrals, and verify changed destinations before publication.
 
@@ -34,15 +44,17 @@ Article referrals use descriptive text links after the practical next steps, wit
 
 The pilot is published at [https://wattsthecatch.co.uk](https://wattsthecatch.co.uk) from this public repository using GitHub Pages and GitHub Actions. The GoDaddy DNS records point to GitHub Pages, domain ownership is verified, and Enforce HTTPS is enabled. Canonical URLs, sitemap and feed use the secure apex domain; the separate www certificate check remains unresolved below.
 
-The current published application is commit `302a7c77030c08f90659e7881fe7638a6898e6e2`. It includes the contextual, descriptive links to PowerGuardian, EVGuardian, EnergySector and AI Energy Intelligence, the EV/AI search correction, and CSS/JavaScript filenames derived from their contents so updated pages request the correct asset versions. Article bodies, official sources, checked dates and review dates were preserved.
+The decision-tool release was merged in [PR #1](https://github.com/PetrJF/watts-the-catch/pull/1) as commit `6f769ac46e39c2b00d3a980d08bd6e706444ab30`. It adds the journey and comparison, connects them from the homepage, navigation, useful-tools directory and EV article, and updates the privacy explanation. The 12 article bodies, official sources, checked dates and review dates remain intact. Existing descriptive referrals, EV/AI search behaviour and content-fingerprinted assets are retained.
 
-[Verification run 52649759154](https://github.com/PetrJF/watts-the-catch/actions/runs/52649759154) passed 14 content, interaction and asset checks plus 15 Chromium browser checks. [Publication run 52649856856](https://github.com/PetrJF/watts-the-catch/actions/runs/52649856856) passed its checks and deployed this exact commit successfully.
+[Verification run 52653273743](https://github.com/PetrJF/watts-the-catch/actions/runs/52653273743) passed all 35 Node checks and 36 browser checks before release. Browser coverage includes the journey’s 16 answers, keyboard navigation, no-JavaScript guidance, calculator validation and independent arithmetic examples, stale-result removal, local-only inputs, and desktop/mobile layouts.
 
-[Final live verification run 52650077667](https://github.com/PetrJF/watts-the-catch/actions/runs/52650077667) passed all 15 browser checks at 1440px, 390px and 320px, including the descriptive referrals, two-column desktop/one-column mobile tool directory, EV/AI search, all 12 articles, navigation without JavaScript and a genuine 404. The HTTPS job passed all 17 canonical pages, canonical metadata, sitemap, robots, RSS, the 404 response and the apex HTTP-to-HTTPS redirect.
+[Publication run 52653526463](https://github.com/PetrJF/watts-the-catch/actions/runs/52653526463) passed all 35 Node checks and 36 browser checks, then successfully deployed commit `6f769ac46e39c2b00d3a980d08bd6e706444ab30`.
 
-**One check remains unresolved:** the final live workflow has an overall failure because `https://www.wattsthecatch.co.uk` presented GitHub's default wildcard certificate to the GitHub runner at 00:56 UTC on 30 December 2026 (`ERR_TLS_CERT_ALTNAME_INVALID`). A manual browser visit redirected successfully, but that does not establish that the www certificate works for every client. The canonical `https://wattsthecatch.co.uk` address passed normal TLS checks. Keep correct DNS records stable, retain normal TLS validation, and rerun the failed HTTPS/redirect job when certificate rollout is complete. Do not describe the full live workflow or both hostnames as verified.
+[Live verification run 52653814473](https://github.com/PetrJF/watts-the-catch/actions/runs/52653814473) tested that same commit. All 36 browser checks passed at 1440px, 390px and 320px. The HTTPS job passed all 19 canonical apex pages, canonical metadata, sitemap, robots, RSS, the genuine 404 response and the apex HTTP-to-HTTPS redirect. [Live verification artifact 18200872387](https://github.com/PetrJF/watts-the-catch/actions/runs/52653814473/artifacts/18200872387) contains the browser results and screenshots.
 
-The live desktop tool directory was visually reviewed with the versioned stylesheet, and the EV article's descriptive link was followed to the working EVGuardian calculator with the expected referral parameters. The other changed destinations were checked for their stated purpose before publication. Working links and publication are not evidence of traffic or sales.
+The live desktop journey’s home-charging answer and calculator were also checked manually. The fictitious illustration returned £1,682.50 for tariff A, £1,409.00 for tariff B and an approximately 20.46% crossover. Fresh 390px mobile captures of both tools were visually reviewed: the content was readable and no horizontal overflow was observed.
+
+**The full live workflow remains failed only on www TLS:** at 01:21:44 UTC on 30 December 2026, `https://www.wattsthecatch.co.uk` presented GitHub’s default wildcard certificate to the runner (`ERR_TLS_CERT_ALTNAME_INVALID`). The canonical `https://wattsthecatch.co.uk` address passed normal TLS checks. The DNS records are correct and no CAA restriction blocking certificate issuance was identified. A successful manual browser redirect does not establish that www works for every client. Normal TLS validation remains enabled; no certificate bypass or DNS workaround was applied. Retain the correct DNS configuration and rerun the failed HTTPS/redirect job after GitHub’s www certificate is serving correctly. Do not describe both hostnames or the full live workflow as verified.
 
 The manual `Publish pilot` workflow rebuilds and tests before deploying. Its guard accepts only `http://wattsthecatch.co.uk` or `https://wattsthecatch.co.uk`, allowing an initial deployment while GitHub provisions a certificate. This is not an HTTPS-readiness check: `Verify live site` requires the exact HTTPS production address and normal TLS validation. See [LAUNCH.md](LAUNCH.md) for the deployment procedure and DNS configuration.
 
