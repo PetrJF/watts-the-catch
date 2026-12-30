@@ -30,22 +30,27 @@ No visitor database, accounts, ads or analytics scripts. Topic search runs in th
 
 EVGuardian could not be verified through the available web reader. EV stories use a verified PowerGuardian route until the EVGuardian destination can be checked. This is not a diagnosis of an EVGuardian outage.
 
-## Hosting state
+## Hosting and launch
 
-The owner purchased `wattsthecatch.co.uk` at GoDaddy and approved making this pilot repository public and launching it. Canonical URLs, sitemap and feed now target `https://wattsthecatch.co.uk`; hosting disclosures describe GitHub Pages. This is configuration, not proof of publication.
+The pilot is published at [https://wattsthecatch.co.uk](https://wattsthecatch.co.uk) from this public repository using GitHub Pages and GitHub Actions. The GoDaddy DNS records point to GitHub Pages, domain ownership is verified, GitHub reports an active TLS certificate, and Enforce HTTPS is enabled. The canonical apex address works securely; www certificate propagation remains incomplete as recorded below. Canonical URLs, sitemap and feed use this HTTPS domain.
 
-The earlier source revision passed 10 content/interaction checks and 12 Chromium checks across desktop, 390px and 320px screens: https://github.com/PetrJF/watts-the-catch/actions/runs/52635880865. Screenshot downloads were interrupted and visual review remains outstanding. The updated domain configuration triggers the same verification workflow.
+The first successful publication was [Publish pilot run 52644682179](https://github.com/PetrJF/watts-the-catch/actions/runs/52644682179), from commit `8a77a1b`. It passed the build, 10 content/interaction checks and 12 Chromium checks before deployment.
 
-The repository remains private because the computer/browser environment disconnected before the authorised visibility change. The connected GitHub tools can save and test files but cannot edit repository visibility, Pages settings or GoDaddy DNS. No extra permission is needed for the already-approved launch; administration access must return. No changes were made to any other repository or domain.
+The live homepage and an article were visually reviewed on desktop and 390px/320px mobile screens, including the mobile menu. All 10 unique related-site destinations were checked, including the full browser-rendered PowerGuardian tariff and support pages.
 
-A manual `Publish pilot` workflow is ready. It rebuilds and tests before deploying, and refuses deployment unless Pages is configured with the expected custom domain. See [LAUNCH.md](LAUNCH.md) for the remaining settings. This build uses root URLs for the custom domain, not a github.io project subdirectory.
+The current release is commit `4d0d423`, published successfully in [run 52645776499](https://github.com/PetrJF/watts-the-catch/actions/runs/52645776499). It fixes search so short queries such as EV and AI do not match unrelated word fragments.
 
-The earlier ChatGPT Site registration remains unpublished. Do not send users to its expected address.
+[Live verification run 52646120962](https://github.com/PetrJF/watts-the-catch/actions/runs/52646120962) passed all 12 desktop/390px/320px browser tests, including the search checks. All 17 canonical HTTPS pages, metadata, sitemap, robots, RSS and genuine 404 checks passed; HTTP on the apex domain redirects to HTTPS.
 
-## Launch checks
+**One launch check remains open:** `https://www.wattsthecatch.co.uk` still presents GitHub's default certificate, so the HTTPS/redirect job failed. Do not describe the entire live workflow or both hostnames as verified. GitHub's Pages UI advises that certificate rollout can take 30–60 minutes. Once the www certificate is available, rerun only the failed HTTPS/redirect job in the same run. Do not repeatedly change correct DNS records or bypass TLS validation.
 
-- Configure the authorised visibility, Pages source and custom domain, then DNS.
-- Run Publish pilot; inspect its result and desktop/mobile screenshots.
-- Verify the live homepage, all 12 articles, search, navigation, canonical URLs, 404 response, HTTPS and outbound destinations.
-- GitHub Pages does not apply the supplied `_headers` file; inspect actual live headers rather than assuming those optional host rules are active.
+The manual `Publish pilot` workflow rebuilds and tests before deploying. Its domain guard accepts only `http://wattsthecatch.co.uk` or `https://wattsthecatch.co.uk`, allowing the initial deployment while GitHub provisions a certificate. This does not establish HTTPS readiness: the separate `Verify live site` workflow requires the exact HTTPS production address, normal TLS validation, canonical URLs and HTTP/www redirects. See [LAUNCH.md](LAUNCH.md) for the deployment procedure and recorded configuration.
+
+The code uses root URLs for the custom domain, not a github.io project subdirectory. The earlier ChatGPT Site registration remains unpublished; do not send visitors to its expected address.
+
+## Ongoing checks
+
+- After a content or code change, run `Publish pilot`, then `Verify live site`; inspect failures and desktop/mobile screenshots.
+- GitHub Pages does not apply the supplied `_headers` file. Do not assume those optional host rules are active.
 - Recheck time-sensitive stories on their review dates. No unattended editorial publishing schedule is configured.
+- The pilot has no conversion analytics; publication and working referral links are not evidence of traffic or sales.
