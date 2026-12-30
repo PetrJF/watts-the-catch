@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import { renderRelatedEnergySites } from './related-energy-sites.mjs';
 
 export const journeyData = JSON.parse(await fs.readFile(new URL('../content/journeys.json', import.meta.url), 'utf8'));
 
@@ -19,7 +20,7 @@ export function renderJourneyPage({ esc, external }) {
       <p class="journey-scope"><strong>Where this applies:</strong> ${esc(situation.scope)}</p>
       <div class="journey-actions">
         <p><a href="/stories/${esc(situation.article.slug)}/">${esc(situation.article.label)}</a></p>
-        <p><a class="journey-next-link" href="${nextURL}">${esc(next.label)}</a></p>
+        <p><a class="journey-next-link" href="${nextURL}">${esc(next.label)}${next.kind === 'owned' ? ` on ${esc(next.site)}` : ''}</a></p>
         <p class="journey-qualification">${esc(next.qualification)}</p>
         ${attribution}
       </div>
@@ -41,5 +42,5 @@ export function renderJourneyPage({ esc, external }) {
       ${issue.situations.map(result).join('')}
     </section>`).join('')}
     <p class="journey-footnote">Not sure which description fits? <a href="/useful-tools/">Browse the tools by question</a> or <a href="/#stories">read the full explanations</a>. Prices, support and regulatory details can change; check the current sources before acting.</p>
-  </div>`;
+  </div>${renderRelatedEnergySites({esc,external,placement:'journey'})}`;
 }

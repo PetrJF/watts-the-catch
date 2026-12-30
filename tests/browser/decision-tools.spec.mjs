@@ -13,12 +13,36 @@ const formInputs = {
   bDay:'#ev-b-day-rate',bNight:'#ev-b-off-peak-rate',bShare:'#ev-b-off-peak-share',bStanding:'#ev-b-standing-charge'
 };
 const example = {annualKwh:5000,aDay:30,aNight:30,aShare:0,aStanding:50,bDay:35,bNight:7,bShare:40,bStanding:60};
+const relatedSites = [
+  ['PowerGuardian','https://powerguardian.co.uk/tools',/Household bills/i],
+  ['EVGuardian','https://evguardian.co.uk/ev-charging-cost-calculator',/Charging costs/i],
+  ['EnergySector','https://energysector.co.uk/check',/Business electricity/i],
+  ['AI Energy Intelligence','https://aienergyintelligence.co.uk/uk-data-centre-tracker',/data-centre project/i]
+];
 async function fillComparison(page, values) {
   for(const [key,value] of Object.entries(values)) await page.locator(formInputs[key]).fill(String(value));
 }
 async function noOverflow(page) {
   const size = await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth}));
   expect(size.scroll).toBeLessThanOrEqual(size.width+1);
+}
+async function checkRelatedSites(page, placement) {
+  const section=page.locator('[data-related-energy-sites]');
+  await expect(section).toHaveCount(1);
+  await expect(section.getByRole('heading',{name:'Find the right specialist tool',exact:true})).toBeVisible();
+  await expect(section.locator('a')).toHaveCount(4);
+  await expect(section.locator('.related-energy-disclosure')).toContainText('also published by Peter Flynn');
+  for(const [name,target,task] of relatedSites) {
+    const link=section.getByRole('link',{name,exact:true});
+    await expect(link).toBeVisible();
+    await expect(section.locator('li').filter({has:page.getByRole('link',{name,exact:true})})).toContainText(task);
+    const url=new URL(target);
+    url.searchParams.set('utm_source','watts-the-catch');
+    url.searchParams.set('utm_medium','referral');
+    url.searchParams.set('utm_campaign',placement+'-specialist-tools');
+    await expect(link).toHaveAttribute('href',url.href);
+  }
+  await noOverflow(page);
 }
 
 test('every journey branch gives one answer and back/reset clears the previous selection',async({page},testInfo)=>{
@@ -84,7 +108,10 @@ test('journey supports keyboard, known deep links and a useful home-charging nex
 test('journey and comparison retain useful guidance when JavaScript is disabled',async({browser},testInfo)=>{
   const context=await browser.newContext({javaScriptEnabled:false,viewport:testInfo.project.use.viewport,baseURL:testInfo.project.use.baseURL,ignoreHTTPSErrors:false});
   const page=await context.newPage();
+  await page.goto('/');
+  await checkRelatedSites(page,'home');
   await page.goto('/does-this-affect-me/');
+  await checkRelatedSites(page,'journey');
   await expect(page.locator('[data-journey-group]:visible')).toHaveCount(5);
   await expect(page.locator('[data-journey-result]:visible')).toHaveCount(16);
   await page.locator('[data-journey-situation="ev-home"]').click();
@@ -187,12 +214,31 @@ test('comparison explains zero use, equal tariffs and reversed overnight-price o
   await noOverflow(page);
 });
 
-test('new pages keep motoring links on EVGuardian and expose working internal entry points',async({page})=>{
+test('home and journey show all four specialist sites while motoring links stay on EVGuardian',async({page},testInfo)=>{
   await page.goto('/');
+  await checkRelatedSites(page,'home');
+  await page.locator('[data-related-energy-sites]').screenshot({path:`test-results/${testInfo.project.name}-home-related-sites.png`});
   const entry=page.locator('main a[href="/does-this-affect-me/"]').first();
   await expect(entry).toBeVisible();
   await entry.click();
   await expect(page.locator('#decision-journey')).toBeVisible();
+  await checkRelatedSites(page,'journey');
+  const entries=page.locator('[data-related-energy-sites] li');
+  const first=await entries.nth(0).boundingBox();
+  const second=await entries.nth(1).boundingBox();
+  if(testInfo.project.name==='desktop') {
+    expect(second.x).toBeGreaterThan(first.x);
+    expect(Math.abs(first.y-second.y)).toBeLessThan(2);
+  } else {
+    expect(Math.abs(first.x-second.x)).toBeLessThan(2);
+    expect(second.y).toBeGreaterThan(first.y);
+  }
+  await page.locator('[data-journey-issue="ev"]').click();
+  await page.locator('[data-journey-situation="ev-public"]').click();
+  await expect(page.locator('[data-journey-result="ev-public"] .journey-next-link')).toContainText('on EVGuardian');
+  await checkRelatedSites(page,'journey');
+  await page.locator('[data-related-energy-sites]').screenshot({path:`test-results/${testInfo.project.name}-journey-related-sites.png`});
+  await page.screenshot({path:`test-results/${testInfo.project.name}-related-energy-sites.png`,fullPage:true});
   for(const path of ['/does-this-affect-me/','/ev-tariff-comparison/']) {
     await page.goto(path);
     const links=await page.locator('a[href]').evaluateAll(elements=>elements.map(element=>element.href));
