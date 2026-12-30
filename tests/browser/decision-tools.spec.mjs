@@ -91,9 +91,12 @@ test('journey and comparison retain useful guidance when JavaScript is disabled'
   await expect(page.locator('#journey-answer-ev-home')).toBeVisible();
   await noOverflow(page);
   await page.goto('/ev-tariff-comparison/');
-  await expect(page.locator('noscript')).toContainText(/JavaScript/i);
-  await expect(page.locator('main')).toContainText(/365/);
-  await expect(page.locator('main')).toContainText(/standing charge/i);
+  // Playwright excludes <noscript> itself from text matching; inspect its rendered children.
+  const fallback=page.locator('.ev-notice');
+  await expect(fallback.getByRole('heading',{name:'This calculator needs JavaScript.',exact:true})).toBeVisible();
+  await expect(fallback).toContainText(/365/);
+  await expect(fallback).toContainText(/standing charge/i);
+  await expect(page.locator('#ev-tariff-form')).toBeHidden();
   await expect(page.locator('#ev-results')).toBeHidden();
   await noOverflow(page);
   await context.close();
