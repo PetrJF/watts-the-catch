@@ -47,9 +47,9 @@ test('all twelve articles have full text, sources, usable links and no horizonta
   await expect(page.locator('h1')).toBeVisible();
 });
 test('content and navigation remain available without JavaScript',async({browser},testInfo)=>{
-  const context=await browser.newContext({javaScriptEnabled:false,viewport:testInfo.project.use.viewport});
+  const context=await browser.newContext({javaScriptEnabled:false,viewport:testInfo.project.use.viewport,baseURL:testInfo.project.use.baseURL,ignoreHTTPSErrors:false});
   const page=await context.newPage();
-  await page.goto('http://127.0.0.1:4173/');
+  await page.goto('/');
   await expect(page.locator('[data-story]')).toHaveCount(12);
   await expect(page.locator('#primary-nav')).toBeVisible();
   await page.locator('#primary-nav').getByRole('link',{name:'Our approach',exact:true}).click();
