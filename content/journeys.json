@@ -1,0 +1,202 @@
+[
+  {
+    "id": "bills",
+    "label": "My household energy bill",
+    "hint": "Price caps, payments and comparing tariffs",
+    "question": "Which bill question is closest to yours?",
+    "situations": [
+      {
+        "id": "bills-gb-cap",
+        "label": "I’m on a default tariff in England, Scotland or Wales",
+        "title": "Check your own rates, not just the price-cap headline",
+        "answer": "The Ofgem cap concerns domestic default tariffs in Great Britain. Its headline is an illustration using typical consumption, not a maximum bill or a prediction of your monthly payment.",
+        "checks": ["Find your supplier’s unit rates, daily charges and the date they change.", "Use your own annual kWh when comparing a fixed deal, and include exit fees and the fixed term."],
+        "scope": "For England, Scotland and Wales. Northern Ireland, business energy and shared heat bills have different arrangements.",
+        "article": {"slug": "january-price-cap-fixed-tariffs", "label": "Read what the cap change does and does not mean"},
+        "next": {"kind": "owned", "site": "PowerGuardian", "url": "https://powerguardian.co.uk/should-i-fix-my-energy-tariff-now-uk", "label": "Compare a fixed deal using your own consumption", "qualification": "An estimate for a Great Britain household, not a recommendation to switch or a guarantee of future prices."}
+      },
+      {
+        "id": "bills-gb-fixed",
+        "label": "My Direct Debit changed on a fixed tariff in Great Britain",
+        "title": "A fixed tariff and a fixed monthly payment are different",
+        "answer": "A fixed tariff usually fixes unit rates and daily charges for its term. A Direct Debit can still change because of usage, an account balance or a revised forecast. The payment alone does not show whether your tariff rate changed.",
+        "checks": ["Compare the unit rates and standing charges on your old and new statements.", "Check whether readings are actual or estimated, and ask your supplier for the usage and balance behind its calculation."],
+        "scope": "This route uses Great Britain tariff guidance. For a Northern Ireland account, choose the Northern Ireland bill option.",
+        "article": {"slug": "fixed-tariff-changing-bill", "label": "Understand why a fixed-tariff payment can rise"},
+        "next": {"kind": "owned", "site": "PowerGuardian", "url": "https://powerguardian.co.uk/tools/energy-direct-debit-calculator", "label": "Check the numbers behind your Direct Debit", "qualification": "Use current rates, your account balance and realistic consumption. The result does not change your payment or settle a dispute with your supplier."}
+      },
+      {
+        "id": "bills-single-rate",
+        "label": "I’m comparing two single-rate tariffs or standing charges",
+        "title": "Compare the whole bill over the same period",
+        "answer": "A lower daily charge can be outweighed by a higher price for each kWh. For each fuel, add the usage cost and daily charges using the same annual consumption for both quotes.",
+        "checks": ["Use unit rates and standing charges from actual quotes for your address, with tax treated consistently.", "Include relevant fees. If either tariff has multiple time bands, compare usage in each band instead of using a single-rate estimate."],
+        "scope": "The arithmetic can use your own UK quote. It does not establish which tariffs you can access or apply Great Britain’s price cap to Northern Ireland.",
+        "article": {"slug": "lower-standing-charge-higher-bill", "label": "See why a lower standing charge can cost more"},
+        "next": {"kind": "owned", "site": "PowerGuardian", "url": "https://powerguardian.co.uk/energy-bill-calculator", "label": "Calculate each single-rate electricity bill", "qualification": "Run it once for each electricity quote using the same annual kWh. Check gas and any fees separately; it does not compare day/night tariffs."}
+      },
+      {
+        "id": "bills-ni",
+        "label": "My energy account is in Northern Ireland",
+        "title": "Use Northern Ireland rates and support routes",
+        "answer": "Do not apply a Great Britain price-cap headline or England-only payment rules to your Northern Ireland account. Start with your supplier’s rates, meter readings and account balance, then use guidance for Northern Ireland.",
+        "checks": ["Compare your own supplier’s dated prices and the payment method or meter type they cover.", "Raise a billing problem with your supplier first, and check the Consumer Council’s guidance for the next step."],
+        "scope": "Northern Ireland. The linked explainer describes the Great Britain cap and explains that boundary; it is not a Northern Ireland tariff assessment.",
+        "article": {"slug": "january-price-cap-fixed-tariffs", "label": "Read why the Great Britain cap headline has limits"},
+        "next": {"kind": "official", "site": "Consumer Council for Northern Ireland", "url": "https://consumercouncil.org.uk/consumers/help-consumers/electricity-oil-and-gas", "label": "Find Northern Ireland energy guidance", "qualification": "Choose the Consumer Council information for your fuel, meter and problem. This selector does not determine entitlement to support."}
+      },
+      {
+        "id": "bills-england-support",
+        "label": "I’m asking about the £100 Household Energy Payment in England",
+        "title": "Check the scheme’s household rules before expecting a payment",
+        "answer": "The England Household Energy Payment is not a £100 credit for every energy account. The official factsheet and your council’s information explain the qualifying household rules and delivery arrangements. Choosing this option does not confirm your eligibility.",
+        "checks": ["Check the official household factsheet and the council responsible for your council tax.", "If you live in Scotland, Wales or Northern Ireland, do not use the England rules to decide whether you receive support."],
+        "scope": "England only. This page does not assess council tax status, residence, exceptions or discretionary support.",
+        "article": {"slug": "energy-payment-england-eligibility", "label": "Read the limits of the £100 payment headline"},
+        "next": {"kind": "official", "site": "GOV.UK", "url": "https://www.gov.uk/government/publications/household-energy-payment-2027-factsheet-for-households/household-energy-payment-2027-factsheet-for-households", "label": "Check the official household payment factsheet", "qualification": "Use current council information for your own circumstances. We do not collect details or make an entitlement decision."}
+      }
+    ]
+  },
+  {
+    "id": "ev",
+    "label": "Charging an electric car",
+    "hint": "A cheap home tariff or a mix of public charging",
+    "question": "Which charging decision are you making?",
+    "situations": [
+      {
+        "id": "ev-home",
+        "label": "I can charge at home and want to compare electricity tariffs",
+        "title": "Compare the car and the rest of your home together",
+        "answer": "A cheap charging rate can save on the car while a higher daytime rate increases other household costs. Compare the same total electricity use, realistic day/night split and standing charges under each actual quote.",
+        "checks": ["Check which energy qualifies for the cheap period: whole-home use, managed car charging, or both.", "Check equipment compatibility, meter requirements, manual charging rules and any effect on solar export before switching."],
+        "scope": "Use quotes available for your own address. The linked article’s supplier examples concern Great Britain; they do not establish availability in Northern Ireland.",
+        "article": {"slug": "cheap-overnight-ev-charging", "label": "Read the daytime catch in cheap EV tariffs"},
+        "next": {"kind": "internal", "site": "Watt’s the Catch?", "url": "/ev-tariff-comparison/", "label": "Compare two whole-home electricity quotes", "qualification": "Use your own figures. The comparison estimates electricity charges, not vehicle ownership costs, installation costs or tariff eligibility."}
+      },
+      {
+        "id": "ev-public",
+        "label": "I use public charging, or a mix of home and public charging",
+        "title": "Use the charging mix you can actually access",
+        "answer": "An advertised home night rate is not a useful estimate if most of your electricity comes from public chargers. Weight the prices by how much electricity you buy at each type of charger, using realistic vehicle efficiency and mileage.",
+        "checks": ["Include parking, connection, subscription and overstay charges separately where they apply.", "If you park on the street, check council permission and a fallback charger before assuming you can charge from home. Do not assume a cable across a pavement is permitted."],
+        "scope": "UK charging costs using your own prices. Local permission and supplier offers vary; this route does not approve a charging installation.",
+        "article": {"slug": "cheap-overnight-ev-charging", "label": "Read why a home charging headline may not fit you"},
+        "next": {"kind": "owned", "site": "EVGuardian", "url": "https://evguardian.co.uk/ev-charging-cost-calculator", "label": "Estimate your home and public charging costs", "qualification": "The tool estimates charging energy costs. Check its exclusions, including standing charges, installation, parking and vehicle ownership costs."}
+      }
+    ]
+  },
+  {
+    "id": "heating",
+    "label": "Heating or a shared heat bill",
+    "hint": "Heating controls, portable heaters or heat networks",
+    "question": "Which heating situation fits?",
+    "situations": [
+      {
+        "id": "heating-system",
+        "label": "I use a boiler or heat pump and want to change the schedule",
+        "title": "Identify the heating system before following a shortcut",
+        "answer": "Boilers and heat pumps do not necessarily suit the same schedule. A lower room temperature is also different from a lower heating-water temperature. Start with the system instructions and keep your home safely warm.",
+        "checks": ["Confirm whether you have a boiler, heat pump or another system, and which setting you are changing.", "Follow the manufacturer’s guidance; ask the installer about unfamiliar controls. Individual health needs come before a general saving tip."],
+        "scope": "General UK guidance, not a system diagnosis or a personal temperature recommendation.",
+        "article": {"slug": "heating-on-low-all-day", "label": "Read why heating advice changes with the system"},
+        "next": {"kind": "official", "site": "Energy Saving Trust", "url": "https://energysavingtrust.org.uk/when-to-put-heating-on/", "label": "Read heating timing and controls guidance", "qualification": "Use guidance for your actual system. A portable electric-heater calculator cannot model a boiler or heat pump."}
+      },
+      {
+        "id": "heating-portable",
+        "label": "I want the running cost of a portable electric heater",
+        "title": "Estimate power used, hours running and your own tariff",
+        "answer": "For a direct electric heater, running cost depends on power used, hours and your electricity rate. A thermostat may switch the heater on and off, so rated power for every hour can overstate use.",
+        "checks": ["Use the heater’s kW rating and your own pence-per-kWh rate; use measured energy where available.", "Treat an estimate as the heater’s electricity cost, not proof that it is cheaper or safer than your main heating system."],
+        "scope": "Direct electric heaters. This calculation does not model boiler or heat-pump performance; follow the heater’s safety instructions.",
+        "article": {"slug": "heating-on-low-all-day", "label": "Understand the difference between heating systems"},
+        "next": {"kind": "owned", "site": "PowerGuardian", "url": "https://powerguardian.co.uk/tools/electric-heating-cost-calculator", "label": "Estimate a portable heater’s electricity cost", "qualification": "Enter realistic running time and your tariff. Keep safe warmth and appliance instructions separate from the cost estimate."}
+      },
+      {
+        "id": "heat-resident-gb",
+        "label": "I receive a shared heat bill in England, Scotland or Wales",
+        "title": "Check the heat charge and the supplier’s complaints route",
+        "answer": "Ofgem regulation does not put a shared heat bill under the domestic gas and electricity price cap. Separate the heat bill from any electricity account and ask how consumption and fixed charges were worked out.",
+        "checks": ["Identify the heat supplier and ask for the tariff, meter readings and a breakdown of charges.", "If you dispute the bill, use the supplier’s complaints process and Ofgem’s current heat-network consumer guidance."],
+        "scope": "Heat-network customers in Great Britain. This is not an assessment of a particular contract or of Northern Ireland’s rules.",
+        "article": {"slug": "heat-network-price-cap", "label": "Read why heat-network regulation is not a price cap"},
+        "next": {"kind": "official", "site": "Ofgem", "url": "https://www.ofgem.gov.uk/low-carbon/heat-networks", "label": "Find Ofgem’s heat-network consumer guidance", "qualification": "Choose the consumer information. A network-operator role checker does not assess whether your individual heat bill is correct."}
+      },
+      {
+        "id": "heat-manager-gb",
+        "label": "I manage or own a heat network in England, Scotland or Wales",
+        "title": "Establish your role before treating it as a household tariff issue",
+        "answer": "A freeholder, managing organisation or other party responsible for shared heating may need to establish who operates and supplies the network. That role depends on the actual arrangements, not just the job title.",
+        "checks": ["Gather leases, management agreements and supply contracts so responsibilities can be checked.", "Use current Ofgem guidance for your role and obligations; take advice where responsibility is disputed."],
+        "scope": "People responsible for heat networks in Great Britain. This route is not for deciding a resident’s bill or Northern Ireland obligations.",
+        "article": {"slug": "heat-network-price-cap", "label": "Read the distinction between regulation and bill protection"},
+        "next": {"kind": "owned", "site": "EnergySector", "url": "https://energysector.co.uk/heat-networks/checker", "label": "Check your likely heat-network role", "qualification": "An initial guide for responsible parties, not a legal determination. Confirm the result against contracts and Ofgem’s current guidance."}
+      },
+      {
+        "id": "heat-ni",
+        "label": "The shared heating is in Northern Ireland",
+        "title": "Use Northern Ireland information for shared heating",
+        "answer": "Do not assume the Great Britain heat-network regime applies to your Northern Ireland arrangement. A shared heat charge may be collected by a manager or housing provider and should be distinguished from a separate household electricity account.",
+        "checks": ["Identify who bills you for heat and request the tariff, consumption basis and fixed-charge breakdown.", "Ask the heat supplier or manager for the complaints route that applies to your contract."],
+        "scope": "Northern Ireland. This selector does not determine regulatory status or identify a complaint body for your particular contract.",
+        "article": {"slug": "heat-network-price-cap", "label": "Read the Great Britain explanation and its scope"},
+        "next": {"kind": "official", "site": "Consumer Council for Northern Ireland", "url": "https://consumercouncil.org.uk/consumers/help-consumers/electricity-oil-and-gas/heat-networks", "label": "Read Northern Ireland heat-network information", "qualification": "This explains the shared-heating arrangement. Confirm the correct complaint route with your supplier or adviser."}
+      }
+    ]
+  },
+  {
+    "id": "business",
+    "label": "A business electricity bill",
+    "hint": "Compare the whole cost on a consistent basis",
+    "question": "Where is the business electricity supply?",
+    "situations": [
+      {
+        "id": "business-gb",
+        "label": "England, Scotland or Wales",
+        "title": "Compare the total business electricity cost",
+        "answer": "A low unit rate can sit beside high fixed charges or other costs. Compare the same consumption and period, and state consistently whether VAT and Climate Change Levy are included. A benchmark is a prompt for questions, not a promised saving.",
+        "checks": ["Gather the supply dates, kWh, unit rate, standing charges and any other fees.", "Check the supply’s tax treatment with your supplier; being a small business alone does not determine it."],
+        "scope": "Business electricity in Great Britain. Tax treatment depends on the supply, use and supply dates.",
+        "article": {"slug": "business-energy-standing-charge", "label": "Read what a cheap business unit rate can hide"},
+        "next": {"kind": "owned", "site": "EnergySector", "url": "https://energysector.co.uk/check", "label": "Check your business electricity costs", "qualification": "Select Great Britain and use your actual bill. The checker organises a comparison; it is not tax advice or a broker quote."}
+      },
+      {
+        "id": "business-ni",
+        "label": "Northern Ireland",
+        "title": "Keep Northern Ireland tax and supply details separate",
+        "answer": "Compare the full cost using your actual bill and supply dates. Do not copy a Great Britain tax assumption into a Northern Ireland comparison. A difference from a benchmark does not by itself prove a billing error or an available saving.",
+        "checks": ["Gather kWh, supply dates, fixed charges and the tax actually shown on the bill.", "Ask the supplier to confirm the rate and any relief that applies to your supply; compare quotes on the same basis."],
+        "scope": "Business electricity in Northern Ireland. This route does not decide eligibility for VAT or levy relief.",
+        "article": {"slug": "business-energy-standing-charge", "label": "Read how to compare the complete business bill"},
+        "next": {"kind": "owned", "site": "EnergySector", "url": "https://energysector.co.uk/check", "label": "Check your business bill using Northern Ireland settings", "qualification": "Select Northern Ireland in the checker and use the supply dates and tax details from your bill. Confirm tax questions with your supplier or adviser."}
+      }
+    ]
+  },
+  {
+    "id": "ai",
+    "label": "An AI or data-centre energy claim",
+    "hint": "A household bill claim or a project’s real progress",
+    "question": "What are you trying to establish?",
+    "situations": [
+      {
+        "id": "ai-bill",
+        "label": "Whether a data-centre headline predicts my household bill",
+        "title": "A project’s megawatts do not predict your bill",
+        "answer": "Announced capacity, electricity actually consumed and a household bill increase are different claims. A meaningful bill-impact estimate needs a model with assumptions about timing, operation, generation, networks and how costs reach consumers.",
+        "checks": ["Check whether the project is proposed, approved, being built or operating, and what the power figure measures.", "Ask for the model and assumptions behind any claim about household bills. Do not turn a capacity number directly into a price prediction."],
+        "scope": "UK project claims. The article’s NESO evidence concerns the Great Britain electricity system and does not determine a Northern Ireland bill impact.",
+        "article": {"slug": "ai-data-centres-energy-bills", "label": "Separate data-centre capacity from household bill claims"},
+        "next": {"kind": "official", "site": "Ofgem", "url": "https://www.ofgem.gov.uk/blog/wholesale-energy-costs-and-your-bills", "label": "Read how wholesale costs relate to energy bills", "qualification": "Background on Great Britain energy costs, not a forecast for your account or a calculation of one project’s impact."}
+      },
+      {
+        "id": "ai-project",
+        "label": "Whether a UK project has progressed beyond an announcement",
+        "title": "Check the recorded stage and the evidence behind it",
+        "answer": "An announcement is not evidence that a data centre is operating or buying equipment now. Check planning and construction status, the dates of the evidence and whether stated capacity is a proposal or an operating measurement.",
+        "checks": ["Open the original source behind the recorded project stage and check its date.", "Keep missing information as unknown. A project listing is not a confirmed procurement opportunity or a promise of work."],
+        "scope": "UK data-centre project research. It does not calculate household bill impacts or establish a supplier’s suitability.",
+        "article": {"slug": "ai-data-centres-energy-bills", "label": "Read how to interpret a data-centre energy claim"},
+        "next": {"kind": "owned", "site": "AI Energy Intelligence", "url": "https://aienergyintelligence.co.uk/uk-data-centre-tracker", "label": "Check a UK data-centre project’s recorded stage", "qualification": "The public tracker and evidence are free to explore. Additional specialist services may be paid; project coverage is not a complete census."}
+      }
+    ]
+  }
+]

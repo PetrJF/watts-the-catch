@@ -1,5 +1,6 @@
 name: Verify pilot
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
@@ -17,7 +18,7 @@ jobs:
       - name: Build the static site
         run: node scripts/build.mjs
       - name: Check articles, links and behaviour
-        run: node --test tests/site.test.mjs
+        run: node --test tests/*.test.mjs
       - name: Install isolated browser-test dependency
         run: npm install --no-save --package-lock=false @playwright/test@1.66.1
       - name: Install Chromium
@@ -39,3 +40,4 @@ jobs:
           name: wattsthecatch-ready-to-host
           path: dist/
           retention-days: 14
+
