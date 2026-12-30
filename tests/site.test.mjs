@@ -132,8 +132,23 @@ test('all explanations, sources and ownership disclosure are present in static H
       assert.ok(text.includes(normalise(source.title)), `${article.slug}: missing source label`);
       assert.ok(links.includes(source.url), `${article.slug}: missing clickable original source`);
     }
-    assert.ok(text.includes(`${article.destination.site} is another site from our publisher.`), `${article.slug}: missing ownership disclosure`);
-    assert.match(text, /read this explanation in full without visiting it/i);
+    const referral = html.match(/<section class="article-section related-tool"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert.ok(referral, article.slug + ': missing contextual next step');
+    assert.ok(html.indexOf('id="next-steps"') < html.indexOf('id="put-into-practice"'));
+    assert.ok(html.indexOf('id="put-into-practice"') < html.indexOf('id="sources"'));
+    const referralLinks = [...referral.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
+    assert.equal(referralLinks.length, 1, article.slug + ': one focused referral is required');
+    assert.equal(normalise(referralLinks[0][2]), normalise(article.destination.label));
+    const referralAttrs = attributes(referralLinks[0][1]);
+    const expectedURL = new URL(article.destination.url);
+    expectedURL.searchParams.set('utm_source', 'watts-the-catch');
+    expectedURL.searchParams.set('utm_medium', 'referral');
+    expectedURL.searchParams.set('utm_campaign', article.slug);
+    assert.equal(referralAttrs.href, expectedURL.href, article.slug + ': referral must retain its precise target and attribution');
+    assert.ok(!/\bbutton\b/.test(referralAttrs.class || ''), article.slug + ': referral should be an ordinary text link');
+    assert.ok(bodyText(referral).includes(normalise(article.destination.reason)));
+    assert.ok(bodyText(referral).includes(article.destination.site + ' is also published by Peter Flynn.'), article.slug + ': missing nearby ownership disclosure');
+    assert.doesNotMatch(html.match(/<aside class="article-sidebar"[\s\S]*?<\/aside>/)?.[0] || '', /utm_source=watts-the-catch/, article.slug + ': referral should be in the article');
     assert.match(html, new RegExp(`data-review-by="${article.reviewBy}"`));
     assert.equal((html.match(/<h1\b/g) || []).length, 1, `${article.slug}: ambiguous page heading`);
   }
@@ -357,5 +372,48 @@ test('short searches accept punctuation boundaries and query punctuation without
     app.search.value = query;
     await app.search.fire('input');
     assert.deepEqual(app.cards.map((card, i) => card.hidden ? null : i).filter(i => i !== null), [0, 1, 2]);
+  }
+});
+
+test('the useful-tools directory offers four disclosed task links and the homepage invites a choice', async () => {
+  const toolsHTML = await fs.readFile(path.join(dist, 'useful-tools/index.html'), 'utf8');
+  const toolsText = bodyText(toolsHTML);
+  assert.ok(toolsText.includes('These four sites are also published by Peter Flynn.'));
+  const expected = [
+    ['PowerGuardian', 'Work through your household energy costs', 'https://powerguardian.co.uk/tools'],
+    ['EVGuardian', 'Estimate EV charging costs', 'https://evguardian.co.uk/ev-charging-cost-calculator'],
+    ['EnergySector', 'Check a business electricity bill', 'https://energysector.co.uk/check'],
+    ['AI Energy Intelligence', 'Check a data-centre project’s recorded stage', 'https://aienergyintelligence.co.uk/uk-data-centre-tracker']
+  ];
+  const entries = [...toolsHTML.matchAll(/<section class="tool-entry"[^>]*>([\s\S]*?)<\/section>/g)];
+  assert.equal(entries.length, 4);
+  for (const [i, [site, label, target]] of expected.entries()) {
+    const entry = entries[i][1];
+    assert.ok(bodyText(entry).includes(site), 'The destination brand must remain visible');
+    const links = [...entry.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
+    assert.equal(links.length, 1);
+    assert.equal(normalise(links[0][2]), normalise(label));
+    const attrs = attributes(links[0][1]);
+    const url = new URL(target);
+    url.searchParams.set('utm_source', 'watts-the-catch');
+    url.searchParams.set('utm_medium', 'referral');
+    url.searchParams.set('utm_campaign', 'tools');
+    assert.equal(attrs.href, url.href);
+    assert.ok(!/\bbutton\b/.test(attrs.class || ''), 'Directory links must be plain text links');
+    assert.notEqual(new URL(attrs.href).pathname, '/', 'Use a relevant task page instead of a homepage');
+  }
+  const home = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
+  const invitation = home.match(/<div class="next-step-invitation">([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(invitation && bodyText(invitation).includes('Find the next step for your question'));
+  const invitationLinks = [...invitation.matchAll(/<a\b([^>]*)>/g)].map(match => attributes(match[1]).href);
+  assert.deepEqual(invitationLinks, ['/useful-tools/']);
+  assert.match(home, /href="\/useful-tools\/">Useful tools<\/a>/);
+  for (const file of (await walk(dist)).filter(file => file.endsWith('.html'))) {
+    const html = await fs.readFile(file, 'utf8');
+    assert.doesNotMatch(bodyText(html), /fuel\s*ev\s*guardian/i, 'Only EVGuardian is used for motoring');
+    assert.doesNotMatch(html, /fuelevguardian\.co\.uk/i);
+    for (const link of html.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)) {
+      assert.doesNotMatch(normalise(link[1].replace(/<[^>]+>/g, ' ')), /^Visit\s+(?:PowerGuardian|EVGuardian|EnergySector|AI Energy Intelligence)\b/i);
+    }
   }
 });

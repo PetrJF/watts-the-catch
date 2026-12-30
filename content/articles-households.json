@@ -417,9 +417,9 @@
     ],
     "destination": {
       "site": "PowerGuardian",
-      "label": "See the annual cost of a daily standing charge",
-      "url": "https://powerguardian.co.uk/tools/standing-charge-calculator",
-      "reason": "Check the fixed-charge part of your comparison, then include the unit-rate cost using your own kWh."
+      "label": "Calculate the whole annual electricity bill",
+      "url": "https://powerguardian.co.uk/energy-bill-calculator",
+      "reason": "For single-rate tariffs, enter each quote’s unit rate and standing charge using the same annual kWh. Run the calculation for both tariffs to compare the total, rather than the daily fee alone."
     }
   }
 ]

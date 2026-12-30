@@ -2,7 +2,7 @@
 
 ## Current status — 30 December 2026
 
-The pilot is published at [https://wattsthecatch.co.uk](https://wattsthecatch.co.uk). The repository is public, Pages uses GitHub Actions, the custom domain is saved, account-level domain ownership is verified, and GitHub reports an active TLS certificate. Enforce HTTPS is enabled. The canonical apex address works securely; the www certificate check is still open as recorded below.
+The pilot is published at [https://wattsthecatch.co.uk](https://wattsthecatch.co.uk). The repository is public, Pages uses GitHub Actions, the custom domain is saved, account-level domain ownership is verified, and GitHub reports an active TLS certificate. Enforce HTTPS is enabled. The canonical apex address works securely; a later normal-browser check also verified the secure www redirect, as recorded below.
 
 The first successful publication was [Publish pilot run 52644682179](https://github.com/PetrJF/watts-the-catch/actions/runs/52644682179) from commit `8a77a1b`. Build, content/interaction and desktop/mobile browser tests passed before deployment. The live homepage and article layout/menu were visually reviewed at desktop, 390px and 320px widths. All 10 unique related-site destinations were checked.
 
@@ -10,7 +10,7 @@ The current release is commit `4d0d423`, published successfully in [run 52645776
 
 [Live verification run 52646120962](https://github.com/PetrJF/watts-the-catch/actions/runs/52646120962) passed all 12 desktop/390px/320px browser tests, including the search checks. All 17 canonical HTTPS pages, metadata, sitemap, robots, RSS and genuine 404 checks passed; HTTP on the apex domain redirects to HTTPS.
 
-**One launch check remains open:** `https://www.wattsthecatch.co.uk` still presents GitHub's default certificate, so the HTTPS/redirect job failed. Do not describe the entire live workflow or both hostnames as verified. GitHub's Pages UI advises that certificate rollout can take 30–60 minutes. Once the www certificate is available, rerun only the failed HTTPS/redirect job in the same run. Do not repeatedly change correct DNS records or bypass TLS validation.
+The earlier live HTTPS/redirect job failed while the www certificate was still provisioning. A later normal-browser check on 30 December 2026 confirmed that `https://www.wattsthecatch.co.uk` opens securely and redirects to the canonical apex address. The final automated live suite must be repeated after publishing the referral-link update; do not describe that new run as passed before its result is available. Keep the correct DNS records stable and retain normal TLS validation.
 
 ## DNS configuration
 

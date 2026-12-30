@@ -28,11 +28,11 @@ Sources and content were checked on 29 December 2026. Financial examples are ill
 
 No visitor database, accounts, ads or analytics scripts. Topic search runs in the browser. Related-site links have non-personal UTM attribution tags. Destination sites handle their own analytics and signup consent. No claim is made that this pilot already measures conversions. Search terms in a shared/reloaded URL may be present in host request logs.
 
-EVGuardian could not be verified through the available web reader. EV stories use a verified PowerGuardian route until the EVGuardian destination can be checked. This is not a diagnosis of an EVGuardian outage.
+Article referrals use descriptive text links after the practical next steps, with nearby shared-publisher disclosure. The useful-tools page links to specific household, EV charging, business electricity and data-centre tools rather than homepages. EVGuardian is the motoring destination. Keep each link’s purpose and limitations accurate, preserve original article sources and checked dates when changing only referrals, and verify changed destinations before publication.
 
 ## Hosting and launch
 
-The pilot is published at [https://wattsthecatch.co.uk](https://wattsthecatch.co.uk) from this public repository using GitHub Pages and GitHub Actions. The GoDaddy DNS records point to GitHub Pages, domain ownership is verified, GitHub reports an active TLS certificate, and Enforce HTTPS is enabled. The canonical apex address works securely; www certificate propagation remains incomplete as recorded below. Canonical URLs, sitemap and feed use this HTTPS domain.
+The pilot is published at [https://wattsthecatch.co.uk](https://wattsthecatch.co.uk) from this public repository using GitHub Pages and GitHub Actions. The GoDaddy DNS records point to GitHub Pages, domain ownership is verified, GitHub reports an active TLS certificate, and Enforce HTTPS is enabled. The canonical apex address works securely; a later normal-browser check also verified the secure www redirect, as recorded below. Canonical URLs, sitemap and feed use this HTTPS domain.
 
 The first successful publication was [Publish pilot run 52644682179](https://github.com/PetrJF/watts-the-catch/actions/runs/52644682179), from commit `8a77a1b`. It passed the build, 10 content/interaction checks and 12 Chromium checks before deployment.
 
@@ -42,7 +42,7 @@ The current release is commit `4d0d423`, published successfully in [run 52645776
 
 [Live verification run 52646120962](https://github.com/PetrJF/watts-the-catch/actions/runs/52646120962) passed all 12 desktop/390px/320px browser tests, including the search checks. All 17 canonical HTTPS pages, metadata, sitemap, robots, RSS and genuine 404 checks passed; HTTP on the apex domain redirects to HTTPS.
 
-**One launch check remains open:** `https://www.wattsthecatch.co.uk` still presents GitHub's default certificate, so the HTTPS/redirect job failed. Do not describe the entire live workflow or both hostnames as verified. GitHub's Pages UI advises that certificate rollout can take 30–60 minutes. Once the www certificate is available, rerun only the failed HTTPS/redirect job in the same run. Do not repeatedly change correct DNS records or bypass TLS validation.
+The earlier live HTTPS/redirect job failed while the www certificate was still provisioning. A later normal-browser check on 30 December 2026 confirmed that `https://www.wattsthecatch.co.uk` opens securely and redirects to the canonical apex address. The final automated live suite must be repeated after publishing the referral-link update; do not describe that new run as passed before its result is available. Keep the correct DNS records stable and retain normal TLS validation.
 
 The manual `Publish pilot` workflow rebuilds and tests before deploying. Its domain guard accepts only `http://wattsthecatch.co.uk` or `https://wattsthecatch.co.uk`, allowing the initial deployment while GitHub provisions a certificate. This does not establish HTTPS readiness: the separate `Verify live site` workflow requires the exact HTTPS production address, normal TLS validation, canonical URLs and HTTP/www redirects. See [LAUNCH.md](LAUNCH.md) for the deployment procedure and recorded configuration.
 

@@ -60,9 +60,9 @@
     ],
     "destination": {
       "site": "PowerGuardian",
-      "label": "Explore how different smart tariffs work",
-      "url": "https://powerguardian.co.uk/tariffs",
-      "reason": "A deeper explanation of tariff types if you want to investigate beyond this answer."
+      "label": "Read how half-hourly electricity pricing works",
+      "url": "https://powerguardian.co.uk/tariffs/octopus-agile",
+      "reason": "See how Octopus Agile passes changing prices through to a household tariff, including expensive periods as well as occasional negative rates. It is one example, not a recommendation to switch."
     }
   },
   {
@@ -125,10 +125,10 @@
       "business-energy-standing-charge"
     ],
     "destination": {
-      "site": "PowerGuardian",
-      "label": "Read the guide to smart electricity tariffs",
-      "url": "https://powerguardian.co.uk/tariffs",
-      "reason": "For more detail on the differences between Go, Agile and other smart tariffs."
+      "site": "EVGuardian",
+      "label": "Estimate your home and public charging costs",
+      "url": "https://evguardian.co.uk/ev-charging-cost-calculator",
+      "reason": "Use your mileage, efficiency and charging mix to estimate charging energy costs. Check standing charges, installation costs and the rest of your household’s electricity separately before choosing a tariff."
     }
   },
   {
