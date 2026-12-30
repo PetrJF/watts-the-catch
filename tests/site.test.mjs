@@ -417,3 +417,27 @@ test('the useful-tools directory offers four disclosed task links and the homepa
     }
   }
 });
+
+test('every page references versioned CSS and JavaScript with the expected source bytes', async () => {
+  const versions = { styles: new Set(), app: new Set() };
+  for (const file of (await walk(dist)).filter(file => file.endsWith('.html'))) {
+    const html = await fs.readFile(file, 'utf8');
+    const styles = [...html.matchAll(/<link\b[^>]*>/gi)].map(match => attributes(match[0])).filter(attrs => attrs.rel === 'stylesheet');
+    const scripts = [...html.matchAll(/<script\b[^>]*>/gi)].map(match => attributes(match[0])).filter(attrs => attrs.src);
+    assert.equal(styles.length, 1);
+    assert.equal(scripts.length, 1);
+    assert.match(styles[0].href, /^\/assets\/styles\.[0-9a-f]{12}\.css$/);
+    assert.match(scripts[0].src, /^\/assets\/app\.[0-9a-f]{12}\.js$/);
+    versions.styles.add(styles[0].href);
+    versions.app.add(scripts[0].src);
+    for (const [url, source] of [[styles[0].href, 'styles.css'], [scripts[0].src, 'app.js']]) {
+      assert.deepEqual(await fs.readFile(routeFile(new URL(url, canonical(html)))),
+        await fs.readFile(path.join(root, 'public/assets', source)), file + ': asset content differs from source');
+    }
+  }
+  assert.equal(versions.styles.size, 1, 'Pages must use the same stylesheet revision');
+  assert.equal(versions.app.size, 1, 'Pages must use the same script revision');
+  for (const original of ['styles.css', 'app.js']) {
+    assert.ok((await fs.stat(path.join(dist, 'assets', original))).isFile(), 'Keep original paths for cached older HTML');
+  }
+});

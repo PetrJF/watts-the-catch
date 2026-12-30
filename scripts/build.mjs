@@ -1,10 +1,16 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 export const ORIGIN = 'https://wattsthecatch.co.uk';
 export const DATE = '2026-12-29';
 export const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const textDate = date => new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/London'}).format(new Date(date+'T12:00:00Z'));
 const root = path.resolve(import.meta.dirname, '..');
+const styleBytes = await fs.readFile(path.join(root, 'public/assets/styles.css'));
+const scriptBytes = await fs.readFile(path.join(root, 'public/assets/app.js'));
+const fingerprint = bytes => createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+const styleURL = '/assets/styles.' + fingerprint(styleBytes) + '.css';
+const scriptURL = '/assets/app.' + fingerprint(scriptBytes) + '.js';
 const contentFiles = ['articles-households.json','articles-decisions.json'];
 export const articles = (await Promise.all(contentFiles.map(f => fs.readFile(path.join(root,'content',f),'utf8').then(JSON.parse)))) .flat();
 const slugs = new Set(articles.map(a=>a.slug));
@@ -17,7 +23,7 @@ const footer = `<footer class="site-footer"><div class="container"><div class="f
 function layout({title,description,url,body,current='',schema,robots='index,follow,max-image-preview:large'}) {
  const absolute=ORIGIN+url;
  const ld=schema || {'@context':'https://schema.org','@type':'WebPage',name:title,url:absolute,description};
- return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}${title.includes('Watt’s the Catch?')?'':' | Watt’s the Catch?'}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="${esc(robots)}"><link rel="canonical" href="${absolute}"><meta name="theme-color" content="#142d2c"><meta property="og:type" content="${schema?.['@type']==='Article'?'article':'website'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${absolute}"><meta property="og:site_name" content="Watt’s the Catch?"><meta name="twitter:card" content="summary"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Watt’s the Catch? stories" href="/feed.xml"><link rel="stylesheet" href="/assets/styles.css"><script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script><script src="/assets/app.js" defer></script></head><body>${header(current)}<main id="main">${body}</main>${footer}</body></html>`;
+ return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}${title.includes('Watt’s the Catch?')?'':' | Watt’s the Catch?'}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="${esc(robots)}"><link rel="canonical" href="${absolute}"><meta name="theme-color" content="#142d2c"><meta property="og:type" content="${schema?.['@type']==='Article'?'article':'website'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${absolute}"><meta property="og:site_name" content="Watt’s the Catch?"><meta name="twitter:card" content="summary"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Watt’s the Catch? stories" href="/feed.xml"><link rel="stylesheet" href="${styleURL}"><script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script><script src="${scriptURL}" defer></script></head><body>${header(current)}<main id="main">${body}</main>${footer}</body></html>`;
 }
 function card(a,{filterable=false}={}) {
  const search=[a.title,a.dek,a.category,a.catch,a.appliesTo,...a.sections.flatMap(s=>[s.heading,...s.paragraphs])].join(' ');
@@ -55,6 +61,9 @@ simplePage('useful-tools','A useful next step','Practical tools for household en
 pages.set('404.html',layout({title:'That page is missing',description:'Find the energy explanation you were looking for.',url:'/404.html',robots:'noindex,follow',body:`<section class="section container prose"><p class="eyebrow">A small detour</p><h1 class="article-title">That page is missing.</h1><p>The link may have changed. All our explainers are on the stories page.</p><a class="button button-primary" href="/#stories">Find a story</a></section>`}));
 await fs.mkdir(path.join(root,'dist'),{recursive:true});
 await fs.cp(path.join(root,'public'),path.join(root,'dist'),{recursive:true});
+// Keep original asset paths for previously cached HTML; new pages use content-specific URLs.
+await fs.writeFile(path.join(root, 'dist', styleURL.slice(1)), styleBytes);
+await fs.writeFile(path.join(root, 'dist', scriptURL.slice(1)), scriptBytes);
 for (const [filename,html] of pages) {await fs.mkdir(path.dirname(path.join(root,'dist',filename)),{recursive:true});await fs.writeFile(path.join(root,'dist',filename),html);}
 const routes=[...pages.keys()].filter(k=>k!=='404.html').map(k=>k==='index.html'?'/':'/'+k.replace(/index\.html$/,''));
 await fs.writeFile(path.join(root,'dist','sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(r=>`<url><loc>${ORIGIN+r}</loc><lastmod>${DATE}</lastmod></url>`).join('')}</urlset>`);
