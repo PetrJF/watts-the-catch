@@ -2,15 +2,17 @@
 
 ## Current status — 30 December 2026
 
-The pilot is published at [https://wattsthecatch.co.uk](https://wattsthecatch.co.uk). The repository is public, Pages uses GitHub Actions, the custom domain is saved, account-level domain ownership is verified, and GitHub reports an active TLS certificate. Enforce HTTPS is enabled. The canonical apex address works securely; a later normal-browser check also verified the secure www redirect, as recorded below.
+The pilot is published at [https://wattsthecatch.co.uk](https://wattsthecatch.co.uk). The repository is public, Pages uses GitHub Actions, the custom domain is saved, account-level domain ownership is verified, and Enforce HTTPS is enabled. The secure apex address works; the separate www certificate check remains unresolved below.
 
-The first successful publication was [Publish pilot run 52644682179](https://github.com/PetrJF/watts-the-catch/actions/runs/52644682179) from commit `8a77a1b`. Build, content/interaction and desktop/mobile browser tests passed before deployment. The live homepage and article layout/menu were visually reviewed at desktop, 390px and 320px widths. All 10 unique related-site destinations were checked.
+The current published application is commit `302a7c77030c08f90659e7881fe7638a6898e6e2`. It includes the contextual, descriptive links to PowerGuardian, EVGuardian, EnergySector and AI Energy Intelligence, the EV/AI search correction, and CSS/JavaScript filenames derived from their contents so updated pages request the correct asset versions. Article bodies, official sources, checked dates and review dates were preserved.
 
-The current release is commit `4d0d423`, published successfully in [run 52645776499](https://github.com/PetrJF/watts-the-catch/actions/runs/52645776499). It fixes search so short queries such as EV and AI do not match unrelated word fragments.
+[Verification run 52649759154](https://github.com/PetrJF/watts-the-catch/actions/runs/52649759154) passed 14 content, interaction and asset checks plus 15 Chromium browser checks. [Publication run 52649856856](https://github.com/PetrJF/watts-the-catch/actions/runs/52649856856) passed its checks and deployed this exact commit successfully.
 
-[Live verification run 52646120962](https://github.com/PetrJF/watts-the-catch/actions/runs/52646120962) passed all 12 desktop/390px/320px browser tests, including the search checks. All 17 canonical HTTPS pages, metadata, sitemap, robots, RSS and genuine 404 checks passed; HTTP on the apex domain redirects to HTTPS.
+[Final live verification run 52650077667](https://github.com/PetrJF/watts-the-catch/actions/runs/52650077667) passed all 15 browser checks at 1440px, 390px and 320px, including the descriptive referrals, two-column desktop/one-column mobile tool directory, EV/AI search, all 12 articles, navigation without JavaScript and a genuine 404. The HTTPS job passed all 17 canonical pages, canonical metadata, sitemap, robots, RSS, the 404 response and the apex HTTP-to-HTTPS redirect.
 
-The earlier live HTTPS/redirect job failed while the www certificate was still provisioning. A later normal-browser check on 30 December 2026 confirmed that `https://www.wattsthecatch.co.uk` opens securely and redirects to the canonical apex address. The final automated live suite must be repeated after publishing the referral-link update; do not describe that new run as passed before its result is available. Keep the correct DNS records stable and retain normal TLS validation.
+**One check remains unresolved:** the final live workflow has an overall failure because `https://www.wattsthecatch.co.uk` presented GitHub's default wildcard certificate to the GitHub runner at 00:56 UTC on 30 December 2026 (`ERR_TLS_CERT_ALTNAME_INVALID`). A manual browser visit redirected successfully, but that does not establish that the www certificate works for every client. The canonical `https://wattsthecatch.co.uk` address passed normal TLS checks. Keep correct DNS records stable, retain normal TLS validation, and rerun the failed HTTPS/redirect job when certificate rollout is complete. Do not describe the full live workflow or both hostnames as verified.
+
+The live desktop tool directory was visually reviewed with the versioned stylesheet, and the EV article's descriptive link was followed to the working EVGuardian calculator with the expected referral parameters. The other changed destinations were checked for their stated purpose before publication. Working links and publication are not evidence of traffic or sales.
 
 ## DNS configuration
 
