@@ -18,6 +18,10 @@ test('home, navigation, search, filters and reset work',async({page},testInfo)=>
   await expect(page.locator('#empty-state')).toBeVisible();
   await page.getByRole('button',{name:'Show all stories',exact:true}).click();
   await expect(page.locator('[data-story]:visible')).toHaveCount(12);
+  await page.getByLabel('Search the stories').fill('EV');
+  await expect(page.locator('[data-story]:visible')).toHaveCount(2);
+  await page.getByLabel('Search the stories').fill('AI');
+  await expect(page.locator('[data-story]:visible')).toHaveCount(1);
   await page.getByLabel('Search the stories').fill('standing charge');
   await expect(page.locator('[data-story]:visible')).not.toHaveCount(0);
   await page.reload();

@@ -327,3 +327,35 @@ test('mobile menu is keyboard-dismissable and sharing copies the canonical URL',
   assert.deepEqual(app.clipboard, ['https://example.test/stories/original/']);
   assert.match(app.feedback.textContent, /copied/i);
 });
+
+test('two-letter acronym searches avoid incidental word fragments and retain longer partial searches', async () => {
+  const app = boot();
+  const search = async query => { app.search.value = query; await app.search.fire('input'); };
+  const visibleSlugs = () => articles.filter((_article, i) => !app.cards[i].hidden).map(article => article.slug);
+  await search('EV');
+  assert.deepEqual(visibleSlugs(), ['negative-electricity-prices', 'cheap-overnight-ev-charging']);
+  await search('AI');
+  assert.deepEqual(visibleSlugs(), ['ai-data-centres-energy-bills']);
+  await search('overnight');
+  assert.deepEqual(visibleSlugs(), ['negative-electricity-prices', 'cheap-overnight-ev-charging']);
+  await search('stand');
+  assert.equal(visibleSlugs().length, 9, 'longer partial terms must still find standing charges and understand');
+  await app.filters.find(button => button.dataset.filter === 'Business').fire('click');
+  assert.deepEqual(visibleSlugs(), ['business-energy-standing-charge']);
+  await app.reset.fire('click');
+  assert.equal(visibleSlugs().length, 12);
+});
+
+test('short searches accept punctuation boundaries and query punctuation without matching inside words', async () => {
+  const app = boot();
+  app.cards.forEach(card => { card.dataset.search = 'review evidence every levy'; });
+  app.cards[0].dataset.search = 'EV-ready charging';
+  app.cards[1].dataset.search = '(EV) charging';
+  app.cards[2].dataset.search = 'An EV’s battery';
+  app.cards[3].dataset.search = 'réveille';
+  for (const query of ['ev', ' EV? ', '(Ev)']) {
+    app.search.value = query;
+    await app.search.fire('input');
+    assert.deepEqual(app.cards.map((card, i) => card.hidden ? null : i).filter(i => i !== null), [0, 1, 2]);
+  }
+});

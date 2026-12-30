@@ -29,10 +29,17 @@
   let category = 'All';
   const applyFilters = () => {
     const query = (search?.value || '').trim().toLocaleLowerCase('en-GB');
+    // Short acronyms should not match fragments of words such as "review".
+    const shortToken = query.match(/^[^\p{L}\p{N}]*([a-z]{2})[^\p{L}\p{N}]*$/u)?.[1];
+    const shortTokenPattern = shortToken
+      ? new RegExp('(^|[^\\p{L}\\p{N}])' + shortToken + '(?=$|[^\\p{L}\\p{N}])', 'u')
+      : null;
     let visible = 0;
     cards.forEach(card => {
+      const searchableText = card.dataset.search.toLocaleLowerCase('en-GB');
+      const matchesQuery = !query || (shortTokenPattern ? shortTokenPattern.test(searchableText) : searchableText.includes(query));
       const match = (category === 'All' || card.dataset.category === category) &&
-        (!query || card.dataset.search.toLocaleLowerCase('en-GB').includes(query));
+        matchesQuery;
       card.hidden = !match;
       visible += Number(match);
     });
