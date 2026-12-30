@@ -77,18 +77,47 @@
     const label = item.querySelector('[data-date-state]');
     if (label) label.textContent = date < londonToday ? 'Date passed — check the latest position' : date === londonToday ? 'Scheduled for today' : 'Upcoming';
   });
-  const share = document.querySelector('#share-article');
-  const feedback = document.querySelector('#share-status');
-  if (share && (navigator.share || navigator.clipboard?.writeText)) {
-    share.hidden = false;
-    share.addEventListener('click', async () => {
-      const canonical = document.querySelector('link[rel="canonical"]')?.href || location.href;
+  document.querySelectorAll('.share-bar').forEach(bar => {
+    const copy = bar.querySelector('[data-share-copy]');
+    const native = bar.querySelector('[data-share-native]');
+    const status = bar.querySelector('[data-share-status]');
+    const fallback = bar.querySelector('[data-share-fallback]');
+    const manual = bar.querySelector('[data-share-manual]');
+    const payload = {title: bar.dataset.shareTitle, url: bar.dataset.shareUrl};
+    const reset = () => { status.textContent = ''; fallback.hidden = true; };
+    const showManual = message => {
+      fallback.hidden = false;
+      status.textContent = message;
+      manual.focus();
+      manual.select();
+    };
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      reset();
+      copy.disabled = true;
       try {
-        if (navigator.share) await navigator.share({title: document.title, url: canonical});
-        else { await navigator.clipboard.writeText(canonical); feedback.textContent = 'Article link copied.'; }
-      } catch (error) {
-        if (error.name !== 'AbortError') feedback.textContent = 'Unable to share automatically. Copy the address from your browser.';
-      }
+        if (!navigator.clipboard?.writeText) {
+          showManual('Select and copy the page link below.');
+          return;
+        }
+        await navigator.clipboard.writeText(payload.url);
+        status.textContent = 'Link copied.';
+      } catch {
+        showManual('Automatic copying is unavailable. Select and copy the page link below.');
+      } finally { copy.disabled = false; }
     });
-  }
+    if (typeof navigator.share === 'function') {
+      native.hidden = false;
+      native.addEventListener('click', async () => {
+        reset();
+        native.disabled = true;
+        try {
+          await navigator.share(payload);
+          status.textContent = 'Passed to your sharing app.';
+        } catch (error) {
+          if (error?.name !== 'AbortError') showManual('Sharing is unavailable. Select and copy the page link below, or choose a social link.');
+        } finally { native.disabled = false; }
+      });
+    }
+  });
 })();

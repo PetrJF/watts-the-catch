@@ -14,6 +14,24 @@
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
+/* Lightweight sharing links: no third-party widgets or fixed mobile overlays. */
+.share-bar { border-block:1px solid var(--line); padding:20px 0; margin:0 0 28px; }
+.share-intro { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-bottom:12px; }
+.share-intro h3 { font-family:var(--serif); font-size:23px; margin:0; }
+.share-intro p { color:var(--muted); font-size:14px; margin:0; }
+.share-controls { display:flex; flex-wrap:wrap; gap:8px; }
+.share-control { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 14px; border:1px solid var(--line); border-radius:var(--radius); background:var(--paper); color:var(--ink); font:600 14px/1.4 var(--sans); text-decoration:none; }
+.share-control:hover { background:var(--wash); border-color:var(--ink); text-decoration:underline; }
+.share-control:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+.share-control:disabled { cursor:wait; opacity:.6; }
+.share-control[hidden], .share-fallback[hidden] { display:none; }
+.share-note, .share-status { color:var(--muted); font-size:13px; line-height:1.5; margin:10px 0 0; }
+.share-status:empty { display:none; }
+.share-fallback { margin-top:12px; max-width:720px; }
+.share-fallback label { display:block; font-size:14px; margin-bottom:6px; }
+.share-fallback input { width:100%; min-width:0; min-height:44px; padding:10px; border:1px solid var(--ink); border-radius:var(--radius); font-size:16px; }
+@media print { .share-bar { display:none; } }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
