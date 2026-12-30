@@ -2,7 +2,7 @@
 
 ## Current status — 30 December 2026
 
-The pilot is published at [https://wattsthecatch.co.uk](https://wattsthecatch.co.uk). The repository is public, Pages uses GitHub Actions, the custom domain is saved, account-level domain ownership is verified, and Enforce HTTPS is enabled. The secure apex address works; the separate www certificate check remains unresolved below.
+The pilot is published at [https://wattsthecatch.co.uk](https://wattsthecatch.co.uk). The repository is public, Pages uses GitHub Actions, the custom domain is saved, account-level domain ownership is verified, and Enforce HTTPS is enabled. Both the apex and www hostnames now pass normal TLS verification, and www redirects to the secure apex. GitHub Pages reports successful DNS.
 
 The decision-tool release was merged in [PR #1](https://github.com/PetrJF/watts-the-catch/pull/1) as commit `6f769ac46e39c2b00d3a980d08bd6e706444ab30`. It adds:
 
@@ -20,7 +20,7 @@ The site now builds 19 canonical sitemap routes and a separate noindex 404 page.
 
 For that decision-tool release, the desktop home-charging journey and calculator were manually verified on the live site. The fictitious example showed £1,682.50 versus £1,409.00 and an approximately 20.46% crossover. Fresh 390px mobile captures of both tools were visually reviewed as readable, with no horizontal overflow observed.
 
-**Earlier www TLS evidence:** at 01:21:44 UTC on 30 December 2026, the runner received GitHub’s default wildcard certificate for `https://www.wattsthecatch.co.uk` (`ERR_TLS_CERT_ALTNAME_INVALID`). The canonical apex passed normal TLS checks. Correct DNS is confirmed and no CAA restriction blocking issuance was identified. Normal certificate validation remains enabled, with no TLS bypass or DNS workaround. A successful browser redirect does not prove every client receives a valid www certificate. The newer live result below confirms that the issue persists. Keep the correct DNS records stable and rerun the failed HTTPS/redirect job after GitHub serves the www certificate correctly.
+**Resolved certificate-provisioning history:** checks at 01:21:44 and 01:40:53.707 UTC on 30 December 2026 received GitHub’s default wildcard certificate for www (`ERR_TLS_CERT_ALTNAME_INVALID`), including [HTTPS job 162954102574](https://github.com/PetrJF/watts-the-catch/actions/runs/52656494527/job/162954102574). The apex passed, DNS was correct and no CAA restriction blocking issuance was identified. GitHub provisioning subsequently completed; the successful checks below required no DNS or Pages mutation and no TLS bypass.
 
 ## Current specialist-links release
 
@@ -30,9 +30,18 @@ The section uses a responsive four/two/one-column layout and normal underlined l
 
 PR #2 is merged. The current deployed application is `cdbf956a0dbc47683cbef9fed88a35992abc46b8`. [CI 52655931326](https://github.com/PetrJF/watts-the-catch/actions/runs/52655931326) passed 35 Node and 36 browser checks; [publication 52656189234](https://github.com/PetrJF/watts-the-catch/actions/runs/52656189234) successfully deployed that exact release.
 
-[Live verification 52656494527](https://github.com/PetrJF/watts-the-catch/actions/runs/52656494527) passed all 36 browser checks at 1440px, 390px and 320px in [job 162954102326](https://github.com/PetrJF/watts-the-catch/actions/runs/52656494527/job/162954102326). The 19 canonical apex HTTPS pages, metadata and apex HTTP-to-HTTPS redirect passed. [Artifact 18200304866](https://github.com/PetrJF/watts-the-catch/actions/runs/52656494527/artifacts/18200304866) contains the browser results and screenshots. Desktop and fresh 390px mobile visual reviews confirmed both four-site sections. All four links, descriptions and ownership disclosure were visible without clipping, in four columns on desktop and one on mobile. Functional checks passed at all three tested widths.
+[Live verification 52656494527, attempt 3](https://github.com/PetrJF/watts-the-catch/actions/runs/52656494527/attempts/3) completed successfully. [Browser job 162957811017](https://github.com/PetrJF/watts-the-catch/actions/runs/52656494527/job/162957811017) passed all 36 checks at 1440px, 390px and 320px. [HTTPS job 162957808550](https://github.com/PetrJF/watts-the-catch/actions/runs/52656494527/job/162957808550) passed at 01:49:05 UTC on 30 December 2026, covering all 19 canonical pages, metadata, sitemap, robots, RSS, genuine 404, and HTTP-apex/HTTP-www/HTTPS-www redirects with normal TLS validation.
 
-**Only www TLS failed:** [job 162954102574](https://github.com/PetrJF/watts-the-catch/actions/runs/52656494527/job/162954102574) received GitHub’s default certificate for `https://www.wattsthecatch.co.uk` at 01:40:53.707 UTC on 30 December 2026 (`ERR_TLS_CERT_ALTNAME_INVALID`). Normal TLS validation remains enabled and the canonical apex passes. The full live workflow remains failed; do not claim both hostnames are verified.
+Desktop and fresh 390px mobile visual reviews confirmed both four-site sections. All four links, descriptions and ownership disclosure were visible without clipping, in four columns on desktop and one on mobile. [Initial browser artifact 18200304866](https://github.com/PetrJF/watts-the-catch/actions/runs/52656494527/artifacts/18200304866) retains the release’s browser results and screenshots.
+
+## Completed domain verification
+
+[Diagnostic run 52657812108](https://github.com/PetrJF/watts-the-catch/actions/runs/52657812108), [job 162958424082](https://github.com/PetrJF/watts-the-catch/actions/runs/52657812108/job/162958424082), passed all 48 probes at 01:50:29.930 UTC on 30 December 2026. It ran diagnostic commit `f7f4e8bf1d75bec50f0c40df6c4ee39534d7285c`; the published application remains the release identified above.
+
+- Eight certificate probes checked both hostnames on all four Pages IPv4 addresses. Each served the same valid Let’s Encrypt YR1 certificate, with both apex and www in its subject alternative names, valid from 30 December 2026 at 00:47:56 UTC to 30 March 2027 at 00:47:55 UTC.
+- Forty route probes checked all four HTTP/HTTPS hostname variants at the root and a path with a query, using normal DNS and each fixed IPv4 address. The three normal-DNS redirect variants each returned one direct 301 to the HTTPS apex, followed by 200; the deep path and query were preserved. Every TLS hop was authorised.
+
+GitHub certificate provisioning finished without a manual fix. Pages reports successful DNS and Enforce HTTPS is checked; no DNS/Pages changes or certificate-verification bypass were needed. Re-run the read-only `Verify domain certificates and redirects` workflow (`.github/workflows/domain-health.yml`) or `node scripts/diagnose-domain.mjs` when domain diagnostics are needed. These are point-in-time checks, not unattended monitoring.
 
 ## Decision-tool scope and privacy
 
