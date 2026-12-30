@@ -4,15 +4,29 @@
 
 The pilot is published at [https://wattsthecatch.co.uk](https://wattsthecatch.co.uk). The repository is public, Pages uses GitHub Actions, the custom domain is saved, account-level domain ownership is verified, and Enforce HTTPS is enabled. The secure apex address works; the separate www certificate check remains unresolved below.
 
-The current published application is commit `302a7c77030c08f90659e7881fe7638a6898e6e2`. It includes the contextual, descriptive links to PowerGuardian, EVGuardian, EnergySector and AI Energy Intelligence, the EV/AI search correction, and CSS/JavaScript filenames derived from their contents so updated pages request the correct asset versions. Article bodies, official sources, checked dates and review dates were preserved.
+The decision-tool release was merged in [PR #1](https://github.com/PetrJF/watts-the-catch/pull/1) as commit `6f769ac46e39c2b00d3a980d08bd6e706444ab30`. It adds:
 
-[Verification run 52649759154](https://github.com/PetrJF/watts-the-catch/actions/runs/52649759154) passed 14 content, interaction and asset checks plus 15 Chromium browser checks. [Publication run 52649856856](https://github.com/PetrJF/watts-the-catch/actions/runs/52649856856) passed its checks and deployed this exact commit successfully.
+- `/does-this-affect-me/`: five topics, 16 situations and scoped next steps, with all guidance available without JavaScript.
+- `/ev-tariff-comparison/`: a local-only comparison of two whole-home electricity quotes, using separate eligible off-peak shares and including daily standing charges.
+- Entry points from the homepage, navigation, useful-tools directory and EV article, plus an updated privacy explanation.
 
-[Final live verification run 52650077667](https://github.com/PetrJF/watts-the-catch/actions/runs/52650077667) passed all 15 browser checks at 1440px, 390px and 320px, including the descriptive referrals, two-column desktop/one-column mobile tool directory, EV/AI search, all 12 articles, navigation without JavaScript and a genuine 404. The HTTPS job passed all 17 canonical pages, canonical metadata, sitemap, robots, RSS, the 404 response and the apex HTTP-to-HTTPS redirect.
+The site now builds 19 canonical sitemap routes and a separate noindex 404 page. It retains all 12 articles, original sources and checked/review dates, descriptive owned-site referrals, EV/AI search and content-fingerprinted assets. EVGuardian remains the sole external motoring destination.
 
-**One check remains unresolved:** the final live workflow has an overall failure because `https://www.wattsthecatch.co.uk` presented GitHub's default wildcard certificate to the GitHub runner at 00:56 UTC on 30 December 2026 (`ERR_TLS_CERT_ALTNAME_INVALID`). A manual browser visit redirected successfully, but that does not establish that the www certificate works for every client. The canonical `https://wattsthecatch.co.uk` address passed normal TLS checks. Keep correct DNS records stable, retain normal TLS validation, and rerun the failed HTTPS/redirect job when certificate rollout is complete. Do not describe the full live workflow or both hostnames as verified.
+[Verification run 52653273743](https://github.com/PetrJF/watts-the-catch/actions/runs/52653273743) passed 35 Node checks and all 36 Chromium checks at 1440px, 390px and 320px. Coverage includes the journey’s branches and keyboard flow, calculator arithmetic and validation, stale results, no-JavaScript guidance and input privacy.
 
-The live desktop tool directory was visually reviewed with the versioned stylesheet, and the EV article's descriptive link was followed to the working EVGuardian calculator with the expected referral parameters. The other changed destinations were checked for their stated purpose before publication. Working links and publication are not evidence of traffic or sales.
+[Publication run 52653526463](https://github.com/PetrJF/watts-the-catch/actions/runs/52653526463) passed all 35 Node checks and 36 browser checks, then successfully deployed commit `6f769ac46e39c2b00d3a980d08bd6e706444ab30`.
+
+[Live verification run 52653814473](https://github.com/PetrJF/watts-the-catch/actions/runs/52653814473) tested that exact commit. Its browser job passed all 36 checks at 1440px, 390px and 320px. Its HTTPS job passed the 19 canonical apex pages, canonical metadata, sitemap, robots, RSS, genuine 404 and apex HTTP-to-HTTPS redirect. [Live verification artifact 18200872387](https://github.com/PetrJF/watts-the-catch/actions/runs/52653814473/artifacts/18200872387) contains the browser results and screenshots.
+
+The desktop home-charging journey and calculator were manually verified on the live site. The fictitious example showed £1,682.50 versus £1,409.00 and an approximately 20.46% crossover. Fresh 390px mobile captures of both tools were visually reviewed as readable, with no horizontal overflow observed.
+
+**Unresolved www TLS check — the only live failure:** at 01:21:44 UTC on 30 December 2026, the runner received GitHub’s default wildcard certificate for `https://www.wattsthecatch.co.uk` (`ERR_TLS_CERT_ALTNAME_INVALID`). The canonical apex passed normal TLS checks. Correct DNS is confirmed and no CAA restriction blocking issuance was identified. Normal certificate validation remains enabled, with no TLS bypass or DNS workaround. A successful browser redirect does not prove every client receives a valid www certificate. Keep the correct DNS records stable and rerun the failed HTTPS/redirect job after GitHub serves the www certificate correctly; do not describe the full live workflow or both hostnames as verified while this failure persists.
+
+## Decision-tool scope and privacy
+
+Calculator figures stay in the browser: no network submission, cookies, local/session storage or figures in URLs. The blank form is enabled only after local handling is installed; inputs have no form names. Journey choices use known URL fragments, which may remain in browser history, and do not determine personal eligibility.
+
+The comparison uses VAT-inclusive quote rates, one whole-home annual grid-import total including home EV charging, and each tariff’s own eligible off-peak share. It assumes 365 days and unchanged two-rate prices and usage. It excludes one-off and exit costs, rewards, export income and public charging; it does not add losses already included in meter usage. Negative, half-hourly, tiered and multiple off-peak prices are outside the model. Example rates are explicitly fictitious, and a crossover is not a switch recommendation or proof that the usage share is achievable.
 
 ## DNS configuration
 
@@ -30,10 +44,10 @@ The GitHub domain-ownership TXT record is retained. Nameservers, domain-connect 
 
 ## Subsequent publication
 
-1. Update the source and verify time-sensitive article sources. Build and run the tests.
+1. Update the source and verify time-sensitive article sources and changed destinations. Run `node scripts/build.mjs` and `node --test tests/*.test.mjs`; confirm the browser verification workflow passes.
 2. In Actions > Publish pilot, run the workflow on `main`. It rebuilds, tests and publishes the generated `dist` artifact.
 3. Confirm the publication run succeeded, then run Actions > Verify live site on the same source revision.
-4. Inspect the live verification result and screenshots. It checks all 17 public sitemap routes, sitemap, robots, RSS, a genuine 404, canonical URLs, HTTP/www redirects, normal TLS validation, and desktop/mobile behaviour.
+4. Inspect the live verification result and screenshots. It checks all 19 public sitemap routes, sitemap, robots, RSS, a genuine 404, canonical URLs, HTTP/www redirects, normal TLS validation, and desktop/mobile behaviour. The browser and HTTPS jobs are independent; record each result and do not treat one job’s pass as a full workflow pass.
 5. Visually check any changed pages and recheck changed outbound destinations. A successful deployment alone does not prove every live feature works.
 
 The publication guard requires the exact configured origin `http://wattsthecatch.co.uk` or `https://wattsthecatch.co.uk`. GitHub can report HTTP before the first deployment and certificate provisioning; the bootstrap allowance must not be mistaken for a completed HTTPS check. The live workflow always targets `https://wattsthecatch.co.uk` and does not bypass certificate validation. Keep Enforce HTTPS enabled once the certificate is active.
