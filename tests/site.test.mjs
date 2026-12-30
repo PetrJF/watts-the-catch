@@ -261,8 +261,6 @@ function boot({ href = 'https://example.test/', now = '2026-12-29T12:00:00Z', re
   const reset = add('#clear-search');
   const menu = add('.menu-toggle'); menu.setAttribute('aria-expanded', 'false');
   const nav = add('.primary-nav', { dataset: { open: 'false' } });
-  const share = add('#share-article', { hidden: true });
-  const feedback = add('#share-status');
   selectors.set('link[rel="canonical"]', { href: 'https://example.test/stories/original/' });
   const cards = articles.map(article => new Element({ dataset: {
     category: article.category, search: [article.title, article.dek, article.catch, ...article.sections.flatMap(section => section.paragraphs)].join(' ')
@@ -278,10 +276,9 @@ function boot({ href = 'https://example.test/', now = '2026-12-29T12:00:00Z', re
   const location = { href, search: new URL(href).search };
   const history = { replaceState(_state, _unused, url) { location.href = String(url); location.search = new URL(url).search; } };
   class Clock extends Date { constructor(...args) { super(...(args.length ? args : [now])); } static now() { return new Date(now).getTime(); } }
-  const clipboard = [];
   vm.runInNewContext(sourceScript, { document, location, history, URL, URLSearchParams, Intl, Date: Clock,
-    navigator: { clipboard: { async writeText(value) { clipboard.push(value); } } } }, { timeout: 1000 });
-  return { search, controls, count, empty, reset, menu, nav, share, feedback, cards, filters, notice, events, document, location, clipboard };
+    navigator: {} }, { timeout: 1000 });
+  return { search, controls, count, empty, reset, menu, nav, cards, filters, notice, events, document, location };
 }
 
 test('search supports keyboard input, category combinations, no matches and a complete reset', async () => {
@@ -328,7 +325,7 @@ test('review notices become visible on their due date using the London calendar'
     ['Date passed — check the latest position', 'Scheduled for today', 'Upcoming']);
 });
 
-test('mobile menu is keyboard-dismissable and sharing copies the canonical URL', async () => {
+test('mobile menu is keyboard-dismissable', async () => {
   const app = boot({ href: 'https://example.test/?q=standing' });
   await app.menu.fire('click');
   assert.equal(app.menu.getAttribute('aria-expanded'), 'true');
@@ -337,10 +334,6 @@ test('mobile menu is keyboard-dismissable and sharing copies the canonical URL',
   assert.equal(app.menu.getAttribute('aria-expanded'), 'false');
   assert.equal(app.nav.dataset.open, 'false');
   assert.equal(app.menu.focused, true);
-  assert.equal(app.share.hidden, false);
-  await app.share.fire('click');
-  assert.deepEqual(app.clipboard, ['https://example.test/stories/original/']);
-  assert.match(app.feedback.textContent, /copied/i);
 });
 
 test('two-letter acronym searches avoid incidental word fragments and retain longer partial searches', async () => {
@@ -463,4 +456,36 @@ test('the decision tools are discoverable and preserve local-only input privacy'
     const script = await fs.readFile(path.join(root, 'public/assets', filename), 'utf8');
     assert.doesNotMatch(script, /\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage)\b/);
   }
+});
+
+
+test('share links use the canonical URL on every useful page without loading social widgets', async () => {
+  let sharedPages = 0;
+  for (const file of (await walk(dist)).filter(file => file.endsWith('.html'))) {
+    const html = await fs.readFile(file, 'utf8');
+    const url = canonical(html);
+    const excluded = ['/about/', '/privacy/', '/404.html'].includes(new URL(url).pathname);
+    const bars = [...html.matchAll(/<section class="share-bar"[^>]*>([\s\S]*?)<\/section>/g)];
+    assert.equal(bars.length, excluded ? 0 : 1, file + ': sharing presence');
+    if (excluded) continue;
+    sharedPages++;
+    const bar = bars[0][0];
+    const attrs = attributes(bar.split('>')[0]);
+    assert.equal(attrs['data-share-url'], url);
+    const links = [...bar.matchAll(/<a\b([^>]*)>/g)].map(match => attributes(match[1]));
+    assert.equal(links.length, 4);
+    for (const link of links) {
+      assert.equal(link.target, '_blank');
+      assert.match(link.rel, /noopener/);
+      assert.match(link.rel, /noreferrer/);
+      const target = new URL(link.href);
+      const provider = link['data-share-provider'];
+      if (provider === 'whatsapp') assert.equal(target.searchParams.get('text'), attrs['data-share-title'] + '\n' + url);
+      else assert.equal(target.searchParams.get(provider === 'facebook' ? 'u' : 'url'), url);
+      if (provider === 'x') assert.equal(target.searchParams.get('text'), attrs['data-share-title']);
+    }
+    assert.equal(attributes(bar.match(/<input[^>]*>/)[0]).value, url);
+    for (const script of html.matchAll(/<script\b[^>]*src="([^"]+)"/g)) assert.ok(script[1].startsWith('/assets/'), 'No social platform scripts');
+  }
+  assert.equal(sharedPages, 17);
 });
