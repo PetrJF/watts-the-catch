@@ -5,7 +5,7 @@ const ORIGIN = 'https://wattsthecatch.co.uk';
 const articles = (await Promise.all(['articles-households.json', 'articles-decisions.json'].map(name =>
   readFile(new URL('../content/' + name, import.meta.url), 'utf8').then(JSON.parse)))).flat();
 const storyURLs = articles.map(article => ORIGIN + '/stories/' + article.slug + '/');
-const expectedURLs = [ORIGIN + '/', ...['about', 'privacy', 'useful-tools', 'what-changes-next'].map(slug => ORIGIN + '/' + slug + '/'), ...storyURLs];
+const expectedURLs = [ORIGIN + '/', ...['about', 'privacy', 'useful-tools', 'what-changes-next', 'does-this-affect-me', 'ev-tariff-comparison'].map(slug => ORIGIN + '/' + slug + '/'), ...storyURLs];
 const request = url => fetch(url, {redirect: 'manual', signal: AbortSignal.timeout(20000)});
 async function read(url, status, contentType) {
   const response = await request(url);
@@ -67,3 +67,4 @@ for (const url of ['http://wattsthecatch.co.uk/', 'https://www.wattsthecatch.co.
   await checkRedirect(url);
 }
 console.log('Verified ' + expectedURLs.length + ' pages, sitemap, robots, feed, real 404 and HTTP/www redirects with normal TLS certificate validation.');
+

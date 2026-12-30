@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: '24'
       - run: node scripts/build.mjs
-      - run: node --test tests/site.test.mjs
+      - run: node --test tests/*.test.mjs
       - run: npm install --no-save --package-lock=false @playwright/test@1.66.1
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test
@@ -54,3 +54,4 @@ jobs:
       - name: Publish the tested site
         id: deployment
         uses: actions/deploy-pages@v4
+

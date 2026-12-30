@@ -156,7 +156,7 @@ test('all explanations, sources and ownership disclosure are present in static H
 
 test('every published page has a distinct canonical and usable internal links, assets and anchors', async () => {
   const files = (await walk(dist)).filter(file => file.endsWith('.html'));
-  assert.equal(files.length, 18, '12 stories, home, four information pages and a custom 404 are required');
+  assert.equal(files.length, 20, '12 stories, home, four information pages, two decision tools and a custom 404 are required');
   const canonicals = new Set();
   const origin = new URL(canonical(await fs.readFile(path.join(dist, 'index.html'), 'utf8'))).origin;
   for (const file of files) {
@@ -218,10 +218,10 @@ test('article structured data describes the actual visible article and source da
 test('sitemap and feed expose every story and exclude the error page', async () => {
   const sitemap = await fs.readFile(path.join(dist, 'sitemap.xml'), 'utf8');
   const entries = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => decode(match[1]));
-  assert.equal(entries.length, 17);
+  assert.equal(entries.length, 19);
   assert.equal(new Set(entries).size, entries.length, 'duplicate sitemap entries');
   const routes = new Set(entries.map(value => secureURL(value, 'sitemap URL').pathname));
-  for (const route of ['/', '/about/', '/privacy/', '/useful-tools/', '/what-changes-next/',
+  for (const route of ['/', '/about/', '/privacy/', '/useful-tools/', '/what-changes-next/', '/does-this-affect-me/', '/ev-tariff-comparison/',
     ...articles.map(article => `/stories/${article.slug}/`)]) assert.ok(routes.has(route), `not discoverable: ${route}`);
   assert.ok(!routes.has('/404.html'));
   for (const entry of entries) {
@@ -432,12 +432,35 @@ test('every page references versioned CSS and JavaScript with the expected sourc
     versions.app.add(scripts[0].src);
     for (const [url, source] of [[styles[0].href, 'styles.css'], [scripts[0].src, 'app.js']]) {
       assert.deepEqual(await fs.readFile(routeFile(new URL(url, canonical(html)))),
-        await fs.readFile(path.join(root, 'public/assets', source)), file + ': asset content differs from source');
+        Buffer.from((await Promise.all((source === 'styles.css' ? ['styles.css', 'journey.css', 'ev-tariff.css'] : ['app.js', 'journey.js', 'ev-tariff.js']).map(name => fs.readFile(path.join(root, 'public/assets', name), 'utf8')))).join(source === 'styles.css' ? '\n' : '\n;\n')), file + ': asset content differs from source');
     }
   }
   assert.equal(versions.styles.size, 1, 'Pages must use the same stylesheet revision');
   assert.equal(versions.app.size, 1, 'Pages must use the same script revision');
   for (const original of ['styles.css', 'app.js']) {
     assert.ok((await fs.stat(path.join(dist, 'assets', original))).isFile(), 'Keep original paths for cached older HTML');
+  }
+});
+
+
+
+test('the decision tools are discoverable and preserve local-only input privacy', async () => {
+  const home = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
+  assert.match(home, /href="\/does-this-affect-me\/">Find what applies to you/);
+  assert.match(home, /href="\/ev-tariff-comparison\/">Compare two EV tariffs/);
+  const evStory = await fs.readFile(path.join(dist, 'stories/cheap-overnight-ev-charging/index.html'), 'utf8');
+  assert.match(evStory, /href="\/ev-tariff-comparison\/">Compare two whole-home EV tariffs/);
+  for (const route of ['does-this-affect-me', 'ev-tariff-comparison']) {
+    const html = await fs.readFile(path.join(dist, route, 'index.html'), 'utf8');
+    assert.equal((html.match(/<h1\b/g) || []).length, 1);
+    assert.match(html, /href="\/does-this-affect-me\/"/);
+    assert.doesNotMatch(html, /fuelevguardian/i);
+  }
+  const privacy = bodyText(await fs.readFile(path.join(dist, 'privacy/index.html'), 'utf8'));
+  assert.match(privacy, /tariff figures are processed in this browser/);
+  assert.match(privacy, /do not send them to a server/);
+  for (const filename of ['journey.js', 'ev-tariff.js']) {
+    const script = await fs.readFile(path.join(root, 'public/assets', filename), 'utf8');
+    assert.doesNotMatch(script, /\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage)\b/);
   }
 });
