@@ -1,0 +1,17 @@
+name: Verify domain certificates and redirects
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  domain-health:
+    name: Both hostnames and every Pages IPv4 endpoint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Verify certificates, redirects and path preservation
+        run: node scripts/diagnose-domain.mjs
