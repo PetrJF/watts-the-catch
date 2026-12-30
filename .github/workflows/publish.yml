@@ -41,10 +41,16 @@ jobs:
         env:
           PAGE_ORIGIN: ${{ steps.pages.outputs.origin }}
         run: |
-          test "$PAGE_ORIGIN" = "https://wattsthecatch.co.uk" || {
-            echo "Configure wattsthecatch.co.uk in repository Settings > Pages before publishing."
-            exit 1
-          }
+          # GitHub may report HTTP until certificate provisioning and HTTPS
+          # enforcement finish. Validate the exact domain here; the live
+          # verification workflow separately requires valid HTTPS and redirects.
+          case "$PAGE_ORIGIN" in
+            http://wattsthecatch.co.uk|https://wattsthecatch.co.uk) ;;
+            *)
+              echo "Configure wattsthecatch.co.uk in repository Settings > Pages before publishing."
+              exit 1
+              ;;
+          esac
       - name: Publish the tested site
         id: deployment
         uses: actions/deploy-pages@v4
